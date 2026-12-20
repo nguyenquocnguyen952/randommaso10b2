@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini Game Ôn Tập Vật Lí 10 — 138 Câu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            bgmain: '#0f172a',
+            bgcard: '#1e293b',
+            accent: '#38bdf8',
+            ok: '#22c55e',
+            err: '#ef4444'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #0f172a;
+      background-image:
+        radial-gradient(at 15% 10%, rgba(56, 189, 248, 0.14) 0px, transparent 45%),
+        radial-gradient(at 85% 20%, rgba(34, 197, 94, 0.10) 0px, transparent 45%);
+      background-attachment: fixed;
+      font-family: 'Inter', sans-serif;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shake 0.35s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade {
+      animation: fadeIn 0.22s ease-out forwards;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+  </style>
+</head>
+<body class="bg-[#0f172a] text-slate-100 min-h-screen antialiased selection:bg-[#38bdf8]/30 selection:text-sky-200">
+
+  <!-- Toast thông báo -->
+  <div id="toast" class="fixed top-4 right-4 z-[70] hidden">
+    <div id="toastMsg" class="px-4 py-3 rounded-xl bg-[#1e293b] border border-slate-600 text-sm font-medium shadow-2xl"></div>
+  </div>
+
+  <!-- MÀN HÌNH KHÓA NHẬP KEY -->
+  <section id="lockScreen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0f172a]/95 backdrop-blur-md">
+    <div id="lockCard" class="w-full max-w-md bg-[#1e293b] border border-slate-700/90 rounded-2xl p-6 sm:p-8 shadow-2xl">
+      <div class="w-12 h-12 rounded-2xl bg-[#38bdf8]/15 border border-[#38bdf8]/40 text-[#38bdf8] flex items-center justify-center text-2xl mx-auto mb-4">
+        🔐
+      </div>
+      <h1 class="text-xl sm:text-2xl font-extrabold text-center text-white">Khóa truy cập ôn tập</h1>
+      <p class="text-slate-400 text-sm text-center mt-1.5 mb-6">
+        Vui lòng nhập mã Key để mở khóa bộ đề Vật lí 10.
+      </p>
+
+      <form id="keyForm" class="space-y-4">
+        <div>
+          <label for="keyInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+            Mã Key
+          </label>
+          <input
+            id="keyInput"
+            type="text"
+            autocomplete="off"
+            placeholder="Nhập mã Key..."
+            class="w-full px-4 py-3 rounded-xl bg-[#0f172a] border border-slate-600 text-white text-center font-mono text-lg tracking-widest focus:outline-none focus:border-[#38bdf8] transition"
+          />
+          <p id="keyError" class="hidden text-xs text-[#ef4444] font-medium mt-2 text-center">
+            Mã Key không đúng. Vui lòng thử lại.
+          </p>
+        </div>
+        <button
+          type="submit"
+          class="w-full py-3 rounded-xl bg-[#38bdf8] hover:bg-sky-400 text-[#0f172a] font-bold text-base shadow-lg shadow-[#38bdf8]/20 transition cursor-pointer"
+        >
+          Mở khóa
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ỨNG DỤNG CHÍNH -->
+  <div id="appShell" class="hidden max-w-5xl mx-auto px-4 sm:px-6 py-6">
+
+    <!-- Thông báo lỗi dữ liệu nếu có -->
+    <div id="errorBanner" class="hidden mb-5 p-4 rounded-xl bg-[#ef4444]/15 border border-[#ef4444]/50 text-red-200 text-sm"></div>
+
+    <!-- Header -->
+    <header class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-5">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#38bdf8]/15 border border-[#38bdf8]/35 text-[#38bdf8] text-xs font-semibold mb-2">
+          <span>⚛️</span> Vật lí 10 • Trắc nghiệm &amp; Đúng/Sai
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+          Mini Game Ôn Tập Vật Lí 10
+        </h1>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="badgeCount" class="px-3 py-2 rounded-xl bg-[#1e293b] border border-[#38bdf8]/40 text-[#38bdf8] text-xs sm:text-sm font-bold">
+          0 câu
+        </span>
+        <button id="summaryBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[#22c55e]/20 hover:bg-[#22c55e]/30 border border-[#22c55e]/50 text-[#22c55e] text-xs sm:text-sm font-semibold transition cursor-pointer">
+          📊 Nộp bài &amp; Tổng kết
+        </button>
+        <button id="soundBtn" type="button" class="px-3 py-2 rounded-xl bg-[#1e293b] hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs sm:text-sm font-medium transition cursor-pointer">
+          🔊 Âm thanh
+        </button>
+        <button id="openAddBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[#38bdf8] hover:bg-sky-400 text-[#0f172a] text-xs sm:text-sm font-bold transition cursor-pointer">
+          + Thêm câu
+        </button>
+      </div>
+    </header>
+
+    <!-- Thanh điểm & tiến độ -->
+    <section class="bg-[#1e293b] border border-slate-700/80 rounded-2xl p-4 sm:p-5 mb-5 shadow-xl">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-3.5">
+        <div class="bg-[#0f172a]/80 border border-slate-800 rounded-xl p-3 text-center">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400">Đã làm</div>
+          <div class="text-xl font-extrabold text-[#38bdf8] mt-0.5">
+            <span id="statDone">0</span><span class="text-slate-500 text-sm font-medium">/<span id="statTotal">0</span></span>
+          </div>
+        </div>
+        <div class="bg-[#0f172a]/80 border border-[#22c55e]/25 rounded-xl p-3 text-center">
+          <div class="text-[11px] uppercase tracking-wider text-[#22c55e]">Đúng</div>
+          <div id="statRight" class="text-xl font-extrabold text-[#22c55e] mt-0.5">0</div>
+        </div>
+        <div class="bg-[#0f172a]/80 border border-[#ef4444]/25 rounded-xl p-3 text-center">
+          <div class="text-[11px] uppercase tracking-wider text-[#ef4444]">Sai</div>
+          <div id="statWrong" class="text-xl font-extrabold text-[#ef4444] mt-0.5">0</div>
+        </div>
+        <div class="bg-[#0f172a]/80 border border-slate-700 rounded-xl p-3 text-center">
+          <div class="text-[11px] uppercase tracking-wider text-slate-300">Điểm / 10</div>
+          <div id="statScore" class="text-xl font-extrabold text-white mt-0.5">0.0</div>
+        </div>
+      </div>
+      <div class="w-full h-2.5 bg-[#0f172a] rounded-full overflow-hidden">
+        <div id="progressBar" class="h-full bg-gradient-to-r from-[#38bdf8] to-[#22c55e] transition-all duration-300" style="width:0%"></div>
+      </div>
+    </section>
+
+    <!-- Bộ lọc đề & dạng -->
+    <section class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 mb-5">
+      <div id="examTabs" class="flex flex-wrap items-center gap-2">
+        <button type="button" data-exam="ALL" class="exam-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer">Tất cả</button>
+        <button type="button" data-exam="Đề 4" class="exam-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer">Đề 4</button>
+        <button type="button" data-exam="Đề III" class="exam-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer">Đề III</button>
+        <button type="button" data-exam="Đề 1" class="exam-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer">Đề 1</button>
+        <button type="button" data-exam="Đề ôn II" class="exam-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer">Đề ôn II</button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <div id="typeTabs" class="inline-flex bg-[#1e293b] p-1 rounded-xl border border-slate-700">
+          <button type="button" data-type="ALL" class="type-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">Tất cả</button>
+          <button type="button" data-type="mcq" class="type-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">Trắc nghiệm</button>
+          <button type="button" data-type="tf" class="type-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">Đúng/Sai</button>
+        </div>
+        <button type="button" id="shuffleBtn" class="px-3 py-2 rounded-xl bg-[#1e293b] hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm font-medium transition cursor-pointer">🔀 Trộn</button>
+        <button type="button" id="resetBtn" class="px-3 py-2 rounded-xl bg-[#1e293b] hover:bg-[#ef4444]/20 border border-slate-700 hover:border-[#ef4444]/50 text-xs sm:text-sm font-medium transition cursor-pointer">↺ Làm lại</button>
+      </div>
+    </section>
+
+    <!-- Bảng tổng kết -->
+    <section id="summaryBox" class="hidden mb-5 bg-[#1e293b] border border-[#38bdf8]/40 rounded-2xl p-5 shadow-2xl animate-fade">
+      <div class="flex items-center justify-between gap-3 mb-4">
+        <h2 class="text-lg font-extrabold text-white">📊 Tổng kết theo từng đề</h2>
+        <button type="button" id="closeSummaryBtn" class="px-3 py-1.5 rounded-xl bg-[#0f172a] hover:bg-slate-800 border border-slate-700 text-xs font-semibold cursor-pointer">Đóng</button>
+      </div>
+      <div id="summaryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+    </section>
+
+    <!-- Thẻ câu hỏi hiện tại -->
+    <main id="questionStage" class="mb-5"></main>
+
+    <!-- Điều hướng Trước / Tiếp -->
+    <div class="flex items-center justify-between gap-3 mb-5">
+      <button type="button" id="prevBtn" class="px-4 py-2.5 rounded-xl bg-[#1e293b] hover:bg-slate-700 border border-slate-700 text-sm font-semibold disabled:opacity-40 transition cursor-pointer">
+        ← Câu trước
+      </button>
+      <div id="navIndexText" class="text-sm font-semibold text-slate-300">Câu 0 / 0</div>
+      <button type="button" id="nextBtn" class="px-4 py-2.5 rounded-xl bg-[#38bdf8] hover:bg-sky-400 text-[#0f172a] text-sm font-bold disabled:opacity-40 transition cursor-pointer">
+        Câu tiếp →
+      </button>
+    </div>
+
+    <!-- Thanh điều hướng nhanh số câu -->
+    <section class="bg-[#1e293b] border border-slate-700/80 rounded-2xl p-4 mb-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Danh sách câu hỏi</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="exportJsonBtn" class="px-2.5 py-1.5 rounded-lg bg-[#0f172a] hover:bg-slate-800 border border-slate-700 text-xs font-medium cursor-pointer">⬇ Xuất JSON</button>
+          <label class="px-2.5 py-1.5 rounded-lg bg-[#0f172a] hover:bg-slate-800 border border-slate-700 text-xs font-medium cursor-pointer">
+            ⬆ Nhập JSON
+            <input type="file" id="importJsonInput" accept=".json,application/json" class="hidden" />
+          </label>
+          <button type="button" id="restoreDefaultBtn" class="px-2.5 py-1.5 rounded-lg bg-[#0f172a] hover:bg-[#ef4444]/20 border border-slate-700 hover:border-[#ef4444]/50 text-xs font-medium text-rose-300 cursor-pointer">
+            Đặt lại mặc định
+          </button>
+        </div>
+      </div>
+      <div id="questionNav" class="flex flex-wrap gap-1.5 max-h-40 overflow-y-auto pr-1"></div>
+    </section>
+  </div>
+
+  <!-- MODAL THÊM CÂU HỎI -->
+  <div id="addModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-[#1e293b] border border-slate-700 rounded-2xl shadow-2xl animate-fade">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-700 sticky top-0 bg-[#1e293b]">
+        <h2 class="text-lg font-bold text-white">+ Thêm câu hỏi mới</h2>
+        <button type="button" id="closeAddBtn" class="text-slate-400 hover:text-white text-2xl leading-none cursor-pointer">&times;</button>
+      </div>
+      <form id="addForm" class="p-6 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Đề</label>
+            <select id="addExam" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0f172a] border border-slate-700 text-white text-sm">
+              <option value="Đề 4">Đề 4</option>
+              <option value="Đề III">Đề III</option>
+              <option value="Đề 1">Đề 1</option>
+              <option value="Đề ôn II">Đề ôn II</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Dạng câu hỏi</label>
+            <select id="addType" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0f172a] border border-slate-700 text-white text-sm">
+              <option value="mcq">Trắc nghiệm (A, B, C, D)</option>
+              <option value="tf">Đúng / Sai (a, b, c, d)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Nội dung câu hỏi *</label>
+          <textarea id="addText" rows="2" required class="w-full px-3.5 py-2.5 rounded-xl bg-[#0f172a] border border-slate-700 text-white text-sm"></textarea>
+        </div>
+
+        <div id="addMcqBox" class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input id="opt0" type="text" placeholder="Đáp án A" class="px-3.5 py-2 rounded-xl bg-[#0f172a] border border-slate-700 text-white text-sm" />
+            <input id="opt1" type="text" placeholder="Đáp án B" class="px-3.5 py-2 rounded-xl bg-[#0f172a] border border-slate-700 text-white text-sm" />
+            <input id="opt2" type="text" placeholder="Đáp án C" class="px-3.5 py-2 rounded-xl bg-[#0f172a] border border-slate-700 text-white text-sm" />
+            <input id="opt3" type="text" placeholder="Đáp án D" class="px-3.5 py-2 rounded-xl bg-[#0f172a] border border-slate-700 text-white text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Đáp án đúng</label>
+            <select id="optAns" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0f172a] border border-slate-700 text-white text-sm">
+              <option value="0">A</option>
+              <option value="1">B</option>
+              <option value="2">C</option>
+              <option value="3">D</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="addTfBox" class="hidden space-y-2.5">
+          <div class="flex gap-2">
+            <input id="tf0" type="text" placeholder="Ý a)" class="flex-1 px-3 py-2 rounded-xl bg-[#0f172a] border border-slate-700 text-white text-sm" />
+            <select id="tfAns0" class="px-3 py-2 rounded-xl bg-[#0f172a] border border-slate-700 text-white text-sm">
+              <option value="true">Đúng</option><option value="false">Sai</option>
+            </select>
+          </div>
+          <div class="flex gap-2">
+            <input id="tf1" type="text" placeholder="Ý b)" class="flex-1 px-3 py-2 rounded-xl bg-[#0f172a] border border-slate-700 text-white text-sm" />
+            <select id="tfAns1" class="px-3 py-2 rounded-xl bg-[#0f172a] border border-slate-700 text-white text-sm">
+              <option value="true">Đúng</option><option value="false">Sai</option>
+            </select>
+          </div>
+          <div class="flex gap-2">
+            <input id="tf2" type="text" placeholder="Ý c)" class="flex-1 px-3 py-2 rounded-xl bg-[#0f172a] border border-slate-700 text-white text-sm" />
+            <select id="tfAns2" class="px-3 py-2 rounded-xl bg-[#0f172a] border border-slate-700 text-white text-sm">
+              <option value="true">Đúng</option><option value="false">Sai</option>
+            </select>
+          </div>
+          <div class="flex gap-2">
+            <input id="tf3" type="text" placeholder="Ý d)" class="flex-1 px-3 py-2 rounded-xl bg-[#0f172a] border border-slate-700 text-white text-sm" />
+            <select id="tfAns3" class="px-3 py-2 rounded-xl bg-[#0f172a] border border-slate-700 text-white text-sm">
+              <option value="true">Đúng</option><option value="false">Sai</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Giải thích</label>
+          <textarea id="addExp" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0f172a] border border-slate-700 text-white text-sm"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-3 border-t border-slate-700">
+          <button type="button" id="cancelAddBtn" class="px-4 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-sm font-medium cursor-pointer">Hủy</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-[#22c55e] hover:bg-emerald-400 text-[#0f172a] text-sm font-bold cursor-pointer">Lưu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const ACCESS_KEY = "VL10-2026";
+    const SESSION_KEY = "vl10_unlocked_v2";
+    const STORAGE_KEY = "vl10_custom_questions_v2";
+
+    /* =====================================================================
+     * DỮ LIỆU 138 CÂU HỎI TỪ 4 ĐỀ:
+     * - Đề 4: 31 câu (27 MCQ + 3 TF + 1 tự luận/ngắn)
+     * - Đề III: 31 câu (28 MCQ + 3 TF)
+     * - Đề 1: 25 câu (22 MCQ + 3 TF)
+     * - Đề ôn II: 51 câu (51 MCQ)
+     * ===================================================================== */
+    const defaultQuizData = [
+      // ---------------- ĐỀ 4 (31 câu) ----------------
+      { id: "d4-1", exam: "Đề 4", type: "mcq", q: "Câu 1. Trong chuyển động thẳng biến đổi đều, gia tốc của vật", opts: ["tăng đều theo thời gian.", "giảm đều theo thời gian.", "không đổi theo thời gian.", "luôn bằng 0."], ans: 2, exp: "Chuyển động thẳng biến đổi đều có gia tốc không đổi theo thời gian." },
+      { id: "d4-2", exam: "Đề 4", type: "mcq", q: "Câu 2. Thành tựu vật lí thuộc cuộc cách mạng khoa học lần thứ nhất là", opts: ["động cơ hơi nước.", "điện thoại.", "ô tô không người lái.", "rôbốt."], ans: 0, exp: "Cách mạng khoa học - kĩ thuật lần thứ nhất gắn với động cơ hơi nước." },
+      { id: "d4-3", exam: "Đề 4", type: "mcq", q: "Câu 3. Quá trình phát triển của vật lí được chia thành", opts: ["3 giai đoạn.", "4 giai đoạn.", "2 giai đoạn.", "5 giai đoạn."], ans: 0, exp: "Quá trình phát triển của Vật lí được chia thành 3 giai đoạn." },
+      { id: "d4-4", exam: "Đề 4", type: "mcq", q: "Câu 4. Trong nghiên cứu Vật lí bao gồm", opts: ["phương pháp thực nghiệm và phương pháp kiểm chứng.", "phương pháp kiểm chứng và phương pháp lý thuyết.", "phương pháp thực nghiệm và phương pháp toán học.", "phương pháp thực nghiệm và phương pháp mô hình."], ans: 3, exp: "Phương pháp thực nghiệm và phương pháp mô hình." },
+      { id: "d4-5", exam: "Đề 4", type: "mcq", q: "Câu 5. Khi thắng (hãm), xe không thể dừng ngay mà còn tiếp tục chuyển động thêm 1 đoạn đường là do:", opts: ["Quán tính của xe.", "Ma sát không đủ lớn.", "Lực hãm không đủ lớn.", "Cả 3 câu đều đúng."], ans: 0, exp: "Nhờ quán tính, xe có xu hướng duy trì chuyển động." },
+      { id: "d4-6", exam: "Đề 4", type: "mcq", q: "Câu 6. Định luật I Newton xác nhận rằng:", opts: ["Do quán tính nên mọi vật đang chuyển động đều có xu hướng muốn dừng lại.", "Vật giữ nguyên trạng thái nghỉ hay chuyển động thẳng đều khi nó không chịu tác dụng của bất kì vật nào khác.", "Với mỗi lực tác dụng đều có một phản lực trực đối.", "Khi hợp lực của các lực tác dụng lên một vật bằng không thì vật không thể chuyển động được."], ans: 1, exp: "Nội dung định luật I Newton." },
+      { id: "d4-7", exam: "Đề 4", type: "mcq", q: "Câu 7. Chọn phát biểu sai về cặp lực tác dụng và phản lực", opts: ["ngược chiều nhưng cùng phương.", "cùng độ lớn và cùng chiều.", "cùng phương và cùng độ lớn.", "ngược chiều và khác điểm đặt."], ans: 1, exp: "Lực và phản lực ngược chiều nhau." },
+      { id: "d4-8", exam: "Đề 4", type: "mcq", q: "Câu 8. Phát biểu nào dưới đây là sai? Độ lớn của lực ma sát trượt", opts: ["tỉ lệ với độ lớn của áp lực.", "phụ thuộc vào diện tích tiếp xúc của vật.", "không phụ thuộc vào tốc độ của vật.", "phụ thuộc vào vật liệu và tính chất của hai mặt tiếp xúc."], ans: 1, exp: "Lực ma sát trượt không phụ thuộc diện tích tiếp xúc." },
+      { id: "d4-9", exam: "Đề 4", type: "mcq", q: "Câu 9. Đối tượng nghiên cứu của Vật lí gồm:", opts: ["các dạng vận động của vật chất và năng lượng.", "vật chất và năng lượng.", "vật chất.", "năng lượng."], ans: 0, exp: "Các dạng vận động của vật chất và năng lượng." },
+      { id: "d4-10", exam: "Đề 4", type: "mcq", q: "Câu 10. Tốc độ trung bình được tính bằng:", opts: ["Quãng đường đi được chia cho khoảng thời gian đi hết quãng đường đó.", "Quãng đường đi được nhân với khoảng thời gian đi hết quãng đường đó.", "Độ dịch chuyển chia cho khoảng thời gian dịch chuyển.", "Độ dịch chuyển nhân với khoảng thời gian dịch chuyển."], ans: 0, exp: "v_tb = s / t." },
+      { id: "d4-11", exam: "Đề 4", type: "mcq", q: "Câu 11. Tốc độ trung bình là đại lượng:", opts: ["Đặc trưng cho độ nhanh, chậm của chuyển động.", "Đặc trưng cho hướng của chuyển động.", "Đặc trưng cho vị trí của chuyển động.", "Đặc trưng cho mọi tính chất của chuyển động."], ans: 0, exp: "Đặc trưng cho độ nhanh, chậm của chuyển động." },
+      { id: "d4-12", exam: "Đề 4", type: "mcq", q: "Câu 12. Vận tốc được tính bằng:", opts: ["Quãng đường đã đi chia cho khoảng thời gian đi hết quãng đường đó.", "Quãng đường đã đi nhân với khoảng thời gian đi hết quãng đường đó.", "Độ dịch chuyển chia cho khoảng thời gian dịch chuyển.", "Độ dịch chuyển nhân với khoảng thời gian dịch chuyển."], ans: 2, exp: "v = d / t." },
+      { id: "d4-13", exam: "Đề 4", type: "mcq", q: "Câu 13. Tốc độ trung bình bằng độ lớn vận tốc trung bình khi nào?", opts: ["luôn luôn bằng nhau.", "khi vật chuyển động thẳng và không đổi chiều.", "khi vật chuyển động thẳng.", "Khi vật chuyển động tròn."], ans: 1, exp: "Khi chuyển động thẳng không đổi chiều." },
+      { id: "d4-14", exam: "Đề 4", type: "mcq", q: "Câu 14. Hai đại lượng nào sau đây là hai đại lượng vectơ?", opts: ["Quãng đường và tốc độ.", "Độ dịch chuyển và vận tốc.", "Quãng đường và độ dịch chuyển.", "Tốc độ và vận tốc."], ans: 1, exp: "Độ dịch chuyển và vận tốc là vectơ." },
+      { id: "d4-15", exam: "Đề 4", type: "mcq", q: "Câu 15. Dựa vào độ dốc của đồ thị vận tốc - thời gian có thể xác định đại lượng nào sau đây?", opts: ["Vận tốc.", "Độ dịch chuyển.", "Quãng đường.", "Gia tốc."], ans: 3, exp: "Độ dốc đồ thị (v - t) là gia tốc." },
+      { id: "d4-16", exam: "Đề 4", type: "mcq", q: "Câu 16. Chọn câu sai?", opts: ["Trong đồ thị độ dịch chuyển - thời gian của chuyển động thẳng vận tốc có giá trị bằng hệ số góc (độ dốc) của đường biểu diễn.", "Đồ thị độ dịch chuyển – thời gian cho biết sự phụ thuộc của các đại lượng độ dịch chuyển và thời gian dịch chuyển.", "Dùng đồ thị dịch chuyển - thời gian của chuyển động thẳng có thể mô tả được chuyển động.", "Đồ thị độ dịch chuyển - thời gian của chuyển động thẳng luôn là một đường thẳng song song với trục hoành Ot."], ans: 3, exp: "Song song Ot chỉ khi vật đứng yên." },
+      { id: "d4-17", exam: "Đề 4", type: "mcq", q: "Câu 17. Gia tốc của chuyển động thẳng nhanh dần đều", opts: ["có phương, chiều và độ lớn không đổi.", "chỉ có độ lớn không đổi.", "tăng đều theo thời gian.", "bao giờ cũng lớn hơn gia tốc của chuyển động chậm dần đều."], ans: 0, exp: "Phương, chiều và độ lớn không đổi." },
+      { id: "d4-18", exam: "Đề 4", type: "mcq", q: "Câu 18. Chọn đáp án sai. Cần tuân thủ các biển báo an toàn trong phòng thực hành nhằm mục đích:", opts: ["Tạo ra nhiều sản phẩm mang lại lợi nhuận.", "Hạn chế các trường hợp nguy hiểm như: đứt tay, ngộ độc, ....", "Tránh được các tổn thất về tài sản nếu không làm theo hướng dẫn.", "Chống cháy, nổ."], ans: 0, exp: "Không nhằm mục đích lợi nhuận." },
+      { id: "d4-19", exam: "Đề 4", type: "mcq", q: "Câu 19. Biểu thức nào sau đây là biểu thức tính độ dịch chuyển tổng hợp nếu gọi (1) vật, (2) HQC chuyển động, (3) HQC đứng yên", opts: ["d⃗₁₃ = d⃗₁₂ + d⃗₂₃.", "d⃗₁₂ = d⃗₁₃ + d⃗₂₃.", "d⃗₁₃ = d⃗₁₂ - d⃗₂₃.", "d⃗₂₃ = d⃗₁₂ + d⃗₁₃."], ans: 0, exp: "d⃗₁₃ = d⃗₁₂ + d⃗₂₃." },
+      { id: "d4-20", exam: "Đề 4", type: "mcq", q: "Câu 20. Độ dịch chuyển trong chuyển động thẳng là đại lượng", opts: ["Có thể nhận giá trị âm, dương hoặc bằng không.", "Chỉ nhận giá trị âm.", "Bằng không.", "Chỉ nhận giá trị dương."], ans: 0, exp: "Có thể âm, dương hoặc bằng 0." },
+      { id: "d4-21", exam: "Đề 4", type: "mcq", q: "Câu 21. Vật nào sau đây chuyển động theo quán tính?", opts: ["Vật chuyển động thẳng đều.", "Vật chuyển động tròn đều.", "Vật chuyển động trên quỹ đạo thẳng.", "Vật chuyển động rơi tự do."], ans: 0, exp: "Chuyển động thẳng đều." },
+      { id: "d4-22", exam: "Đề 4", type: "mcq", q: "Câu 22. Một vật đang chuyển động thẳng với vận tốc 5 m/s. Nếu bỗng nhiên các lực tác dụng lên vật mất đi thì vật", opts: ["chuyển động chậm dần rồi mới dừng lại.", "tiếp tục chuyển động thẳng đều với vận tốc 5 m/s.", "đổi hướng chuyển động.", "dừng lại ngay."], ans: 1, exp: "Giữ nguyên vận tốc 5 m/s." },
+      { id: "d4-23", exam: "Đề 4", type: "mcq", q: "Câu 23. Một người làm động tác “hít đất”: nằm sấp, chống tay xuống sàn để nâng người lên thì", opts: ["người đó không tác dụng lực lên sàn.", "sàn tác dụng lên người đó một lực hướng lên.", "sàn không tác dụng lực lên người đó.", "người đó tác dụng lên sàn một lực hướng lên."], ans: 1, exp: "Phản lực của sàn hướng lên." },
+      { id: "d4-24", exam: "Đề 4", type: "mcq", q: "Câu 24. Câu nào sau đây sai khi nói về lực căng dây?", opts: ["Lực căng dây có bản chất là lực đàn hồi.", "Lực căng dây có điểm đặt là điểm mà đầu dây tiếp xúc với vật.", "Lực căng có phương trùng với chính sợi dây, chiều hướng từ hai đầu vào phần giữa của dây.", "Lực căng có thể là lực kéo hoặc lực nén."], ans: 3, exp: "Lực căng chỉ là lực kéo." },
+      { id: "d4-25", exam: "Đề 4", type: "mcq", q: "Câu 25. Cặp “lực và phản lực” trong định luật III Newton", opts: ["tác dụng vào cùng một vật.", "tác dụng vào hai vật khác nhau.", "không cần phải bằng nhau về độ lớn.", "phải bằng nhau về độ lớn nhưng không cần phải cùng giá."], ans: 1, exp: "Đặt lên hai vật khác nhau." },
+      { id: "d4-26", exam: "Đề 4", type: "mcq", q: "Câu 26. Theo định luật II Newton, gia tốc của một vật có độ lớn", opts: ["tỉ lệ nghịch với khối lượng của vật.", "tỉ lệ thuận với khối lượng của vật.", "tỉ lệ nghịch với lực tác dụng lên vật.", "không phụ thuộc vào lực tác dụng lên vật."], ans: 0, exp: "a = F/m." },
+      { id: "d4-27", exam: "Đề 4", type: "mcq", q: "Câu 27. Khi một vận động viên đạp chân vào thành bể để bơi ra xa, cặp lực - phản lực là", opts: ["lực chân đạp vào thành bể và trọng lực của vận động viên.", "lực chân đạp vào thành bể và lực thành bể tác dụng lên chân.", "lực thành bể tác dụng lên chân và lực đẩy của nước lên vận động viên.", "trọng lực của vận động viên và lực đẩy của nước lên vận động viên."], ans: 1, exp: "Tương tác trực tiếp giữa chân và thành bể." },
+      { id: "d4-28", exam: "Đề 4", type: "tf", q: "Câu 28. Xét tính đúng sai của các phát biểu sau về ba định luật Newton:", stmts: [
+        { text: "a) Một vật đang đứng yên sẽ tiếp tục đứng yên nếu hợp lực tác dụng lên nó bằng không.", ans: true },
+        { text: "b) Cùng chịu một hợp lực như nhau, vật có khối lượng càng lớn thì gia tốc càng lớn.", ans: false },
+        { text: "c) Lực và phản lực trong định luật III Newton đặt lên hai vật khác nhau nên không triệt tiêu lẫn nhau.", ans: true },
+        { text: "d) Một vật khối lượng 2 kg chịu hợp lực 10 N thì gia tốc của vật là 4 m/s².", ans: false }
+      ], exp: "b) Sai. d) Sai (a = 5 m/s²)." },
+      { id: "d4-29", exam: "Đề 4", type: "tf", q: "Câu 29. Xét tính đúng sai của các phát biểu sau về ba định luật Newton:", stmts: [
+        { text: "a) Một vật chỉ có quán tính khi nó đang chuyển động.", ans: false },
+        { text: "b) Gia tốc của vật tỉ lệ thuận với hợp lực tác dụng lên vật và tỉ lệ nghịch với khối lượng của vật.", ans: true },
+        { text: "c) Lực và phản lực là hai lực cân bằng vì chúng cùng độ lớn và ngược chiều.", ans: false },
+        { text: "d) Một vật khối lượng 4 kg chịu hợp lực 12 N thì gia tốc của vật là 3 m/s².", ans: true }
+      ], exp: "a) Sai. c) Sai." },
+      { id: "d4-30", exam: "Đề 4", type: "tf", q: "Câu 30. Hộp dụng cụ 2 kg treo dây, dây đứt rơi tự do (g = 10 m/s²). Xét tính đúng sai:", stmts: [
+        { text: "a) Sau khi dây đứt, hộp rơi với vận tốc không đổi.", ans: false },
+        { text: "b) Trọng lực tác dụng lên hộp trước và sau khi dây đứt có cùng độ lớn.", ans: true },
+        { text: "c) Khi hộp còn treo đứng yên, độ lớn lực căng của dây bằng độ lớn trọng lực tác dụng lên hộp.", ans: true },
+        { text: "d) Sau khi rơi được 2 s, tốc độ của hộp là 15 m/s.", ans: false }
+      ], exp: "a) Sai. d) Sai (v = 20 m/s)." },
+      { id: "d4-31", exam: "Đề 4", type: "mcq", q: "Câu 31 (Trả lời ngắn). Bạn A (60 kg) và B (40 kg) đẩy nhau; A có gia tốc 0,8 m/s². Gia tốc của B là bao nhiêu?", opts: ["1,2 m/s².", "0,53 m/s².", "0,8 m/s².", "1,6 m/s²."], ans: 0, exp: "m_A·a_A = m_B·a_B => a_B = 60·0,8 / 40 = 1,2 m/s²." },
+
+      // ---------------- ĐỀ III (31 câu) ----------------
+      { id: "d3-1", exam: "Đề III", type: "mcq", q: "Câu 1. Xây dựng mô hình toán học để mô tả hiện tượng thuộc về", opts: ["phương pháp đo trực tiếp.", "phương pháp quan sát định tính.", "phương pháp thực nghiệm.", "phương pháp lí thuyết."], ans: 3, exp: "Phương pháp lí thuyết." },
+      { id: "d3-2", exam: "Đề III", type: "mcq", q: "Câu 2. Độ dịch chuyển của một vật là đại lượng cho biết", opts: ["vị trí và thời gian chuyển động của một vật.", "độ dài quãng đường mà vật đi được.", "sự nhanh chậm của chuyển động của vật.", "độ dài và hướng của sự thay đổi vị trí của vật."], ans: 3, exp: "Độ dài và hướng thay đổi vị trí." },
+      { id: "d3-3", exam: "Đề III", type: "mcq", q: "Câu 3. Trong chuyển động thẳng biến đổi đều, đại lượng luôn không đổi theo thời gian là", opts: ["Gia tốc.", "Vận tốc tức thời.", "Độ dịch chuyển.", "Quãng đường đi được."], ans: 0, exp: "Gia tốc." },
+      { id: "d3-4", exam: "Đề III", type: "mcq", q: "Câu 4. Tay đẩy tường 60 N, tường tác dụng lại tay lực có độ lớn", opts: ["60 N.", "0 N.", "30 N.", "120 N."], ans: 0, exp: "Định luật III Newton: 60 N." },
+      { id: "d3-5", exam: "Đề III", type: "mcq", q: "Câu 5. Kiện hàng 150 N treo đứng yên, lực căng dây cáp", opts: ["phương thẳng đứng, chiều hướng lên và độ lớn 150 N.", "phương thẳng đứng, chiều hướng xuống và độ lớn 150 N.", "phương nằm ngang và độ lớn 150 N.", "phương thẳng đứng, chiều hướng lên và độ lớn 15 N."], ans: 0, exp: "Cân bằng trọng lực." },
+      { id: "d3-6", exam: "Đề III", type: "mcq", q: "Câu 6. Lực ma sát trượt luôn có", opts: ["chiều ngược với chiều chuyển động tương đối của vật đối với bề mặt tiếp xúc.", "chiều cùng với chiều chuyển động của vật.", "phương vuông góc với bề mặt tiếp xúc.", "độ lớn tỉ lệ nghịch với áp lực."], ans: 0, exp: "Ngược chiều trượt tương đối." },
+      { id: "d3-7", exam: "Đề III", type: "mcq", q: "Câu 7. Khối gỗ 5 kg (μ = 0,3, g = 10 m/s²) thêm quả cân 3 kg. Lực ma sát trượt là", opts: ["24 N.", "15 N.", "9 N.", "80 N."], ans: 0, exp: "F = 0,3 · 8 · 10 = 24 N." },
+      { id: "d3-8", exam: "Đề III", type: "mcq", q: "Câu 8. Chiều của lực ma sát nghỉ luôn", opts: ["ngược chiều vận tốc.", "ngược chiều gia tốc.", "ngược chiều thành phần ngoại lực song song có xu hướng làm trượt.", "vuông góc mặt tiếp xúc."], ans: 2, exp: "Chống lại xu hướng trượt." },
+      { id: "d3-9", exam: "Đề III", type: "mcq", q: "Câu 9. Lực ma sát trượt", opts: ["chỉ xuất hiện khi chậm dần.", "phụ thuộc vào độ lớn của áp lực lên bề mặt tiếp xúc.", "tỉ lệ thuận tốc độ.", "phụ thuộc diện tích tiếp xúc."], ans: 1, exp: "F = μ·N." },
+      { id: "d3-10", exam: "Đề III", type: "mcq", q: "Câu 10. Biểu thức độ lớn lực ma sát trượt là", opts: ["F_mst = μₜ.N.", "F_mst = μₜ/N.", "F_mst = N/μₜ.", "F_mst = μₜ.N²."], ans: 0, exp: "F_mst = μₜ.N." },
+      { id: "d3-11", exam: "Đề III", type: "mcq", q: "Câu 11. Công thức tổng hợp hai vận tốc đúng là", opts: ["v₁₃ = v₁₂ + v₂₃.", "v₁₃ = v₁₂ - v₂₃.", "v₁₃² = v₁₂² + v₂₃².", "v⃗₁₃ = v⃗₁₂ + v⃗₂₃."], ans: 3, exp: "Hệ thức vectơ." },
+      { id: "d3-12", exam: "Đề III", type: "mcq", q: "Câu 12. Rơi tự do là chuyển động", opts: ["thẳng đều.", "chậm dần đều.", "nhanh dần.", "nhanh dần đều."], ans: 3, exp: "Thẳng nhanh dần đều." },
+      { id: "d3-13", exam: "Đề III", type: "mcq", q: "Câu 13. Vật đứng yên hoặc chuyển động thẳng đều khi", opts: ["chỉ chịu 1 lực.", "các lực tác dụng vào vật cân bằng nhau.", "độ lớn không đổi.", "hai lực bằng nhau."], ans: 1, exp: "Hợp lực bằng 0." },
+      { id: "d3-14", exam: "Đề III", type: "mcq", q: "Câu 14. Quả táo rơi xuống đất, kết luận sai là", opts: ["Quả táo chịu lực hút Trái Đất.", "Lực hút của quả táo lên Trái Đất nhỏ hơn lực do Trái Đất hút quả táo.", "Hai lực trực đối.", "Quả táo có khối lượng nhỏ nên gia tốc lớn."], ans: 1, exp: "Hai lực có độ lớn bằng nhau." },
+      { id: "d3-15", exam: "Đề III", type: "mcq", q: "Câu 15. Búa đóng đinh, nhận định đúng là", opts: ["Lực búa lớn hơn lực đinh.", "Chỉ có búa tác dụng lực.", "Búa và đinh cùng tác dụng lên nhau hai lực bằng nhau.", "Chỉ đinh có gia tốc."], ans: 2, exp: "Định luật III Newton." },
+      { id: "d3-16", exam: "Đề III", type: "mcq", q: "Câu 16. Vật đang chuyển động, mất hết lực thì", opts: ["chậm dần rồi dừng.", "dừng lại ngay.", "chuyển động sang trạng thái chuyển động thẳng đều.", "chậm dần rồi thẳng đều."], ans: 2, exp: "Định luật I Newton." },
+      { id: "d3-17", exam: "Đề III", type: "mcq", q: "Câu 17. Gia tốc đặc trưng cho", opts: ["thay đổi hướng.", "sự thay đổi nhanh hay chậm của vận tốc.", "độ dịch chuyển/giây.", "quãng đường/giây."], ans: 1, exp: "Biến thiên vận tốc theo thời gian." },
+      { id: "d3-18", exam: "Đề III", type: "mcq", q: "Câu 18. Ném ngang, theo phương ngang vật chuyển động", opts: ["thẳng đều.", "thẳng nhanh dần đều.", "thẳng chậm dần đều.", "rơi tự do."], ans: 0, exp: "Thẳng đều." },
+      { id: "d3-19", exam: "Đề III", type: "mcq", q: "Câu 19. Chuyển động thẳng biến đổi đều có gia tốc", opts: ["tăng đều.", "giảm đều.", "không đổi theo thời gian.", "luôn bằng 0."], ans: 2, exp: "Không đổi theo thời gian." },
+      { id: "d3-20", exam: "Đề III", type: "mcq", q: "Câu 20. Phát biểu đúng nhất:", opts: ["Lực trùng hướng chuyển động.", "Lực trùng hướng biến dạng.", "Hướng của lực trùng với hướng của gia tốc mà lực truyền cho vật.", "Lực thẳng đều không đổi."], ans: 2, exp: "a⃗ cùng hướng F⃗." },
+      { id: "d3-21", exam: "Đề III", type: "mcq", q: "Câu 21. Giật nhanh tờ giấy dưới cốc nước:", opts: ["tờ giấy rời khỏi cốc nước mà cốc nước vẫn không đổ.", "cốc chuyển động theo.", "hai hướng khác nhau.", "giấy đứt."], ans: 0, exp: "Quán tính giữ cốc đứng yên." },
+      { id: "d3-22", exam: "Đề III", type: "mcq", q: "Câu 22. Định luật II Newton cho biết:", opts: ["Lực là nguyên nhân làm xuất hiện gia tốc của vật.", "Lực gây ra chuyển động.", "Liên hệ khối lượng - vận tốc.", "Liên hệ khối lượng riêng."], ans: 0, exp: "Lực gây ra gia tốc." },
+      { id: "d3-23", exam: "Đề III", type: "mcq", q: "Câu 23. Phát biểu sai về định luật II Newton:", opts: ["Gia tốc cùng hướng lực.", "Tỉ lệ thuận lực.", "Tỉ lệ nghịch khối lượng.", "Vật luôn chuyển động theo hướng của lực tác dụng."], ans: 3, exp: "Có thể chuyển động theo quán tính." },
+      { id: "d3-24", exam: "Đề III", type: "mcq", q: "Câu 24. Tổng hợp lực là thay thế bằng lực có", opts: ["độ lớn bằng tổng.", "tác dụng giống hệt như các lực ấy.", "độ lớn bằng hiệu.", "như lực thành phần."], ans: 1, exp: "Tác dụng tương đương." },
+      { id: "d3-25", exam: "Đề III", type: "mcq", q: "Câu 25. Độ dốc đồ thị (d - t) chuyển động thẳng đều cho biết", opts: ["Gia tốc.", "Vận tốc của vật.", "Quãng đường.", "Thời gian."], ans: 1, exp: "Độ dốc là vận tốc." },
+      { id: "d3-26", exam: "Đề III", type: "mcq", q: "Câu 26. Hai lực vuông góc 6 N và 8 N. Hợp lực là", opts: ["10 N.", "14 N.", "2 N.", "48 N."], ans: 0, exp: "√(6²+8²) = 10 N." },
+      { id: "d3-27", exam: "Đề III", type: "mcq", q: "Câu 27. Điều kiện cân bằng chất điểm là", opts: ["hợp lực của tất cả các lực tác dụng lên chất điểm phải bằng không.", "độ lớn bằng nhau.", "tối đa 2 lực.", "vuông góc nhau."], ans: 0, exp: "F⃗_hl = 0⃗." },
+      { id: "d3-28", exam: "Đề III", type: "mcq", q: "Câu 28. Hai lực ngược chiều 15 N và 9 N. Hợp lực là", opts: ["6 N.", "24 N.", "12 N.", "135 N."], ans: 0, exp: "15 - 9 = 6 N." },
+      { id: "d3-29", exam: "Đề III", type: "tf", q: "Câu 29. Xét các phát biểu về ba định luật Newton:", stmts: [
+        { text: "a) Hợp lực bằng không thì vật giữ nguyên trạng thái đứng yên hoặc chuyển động thẳng đều.", ans: true },
+        { text: "b) Cùng hợp lực, khối lượng càng lớn thì gia tốc càng nhỏ.", ans: true },
+        { text: "c) Cặp lực và phản lực là hai lực cân bằng.", ans: false },
+        { text: "d) Vật 2 kg chịu lực 6 N, v₀ = 2 m/s, sau 4 s thì v = 14 m/s.", ans: true }
+      ], exp: "c) Sai. d) Đúng." },
+      { id: "d3-30", exam: "Đề III", type: "tf", q: "Câu 30. Xe đẩy 20 kg trên sàn ngang. Xét tính đúng, sai:", stmts: [
+        { text: "a) Khi xe chuyển động thẳng đều, hợp lực bằng 0.", ans: true },
+        { text: "b) Lực học sinh đẩy xe lớn hơn lực xe đẩy lại học sinh.", ans: false },
+        { text: "c) Khi ngừng đẩy, xe dừng lại vì không còn lực nào tác dụng.", ans: false },
+        { text: "d) Nếu hợp lực là 40 N thì gia tốc là 2 m/s².", ans: true }
+      ], exp: "b) Sai. c) Sai. d) Đúng." },
+      { id: "d3-31", exam: "Đề III", type: "tf", q: "Câu 31. Vật 1 kg treo dây (T_max = 15 N), kéo xuống 8 N thì đứt, rơi từ 2 m (g = 10 m/s²):", stmts: [
+        { text: "a) Khi dây chưa đứt, lực căng bằng trọng lượng.", ans: true },
+        { text: "b) Sau khi dây đứt, vật rơi tự do nhanh dần đều.", ans: true },
+        { text: "c) Dây đứt do lực căng lớn hơn trọng lượng.", ans: false },
+        { text: "d) Thời gian rơi chạm đất là 0,3 s.", ans: false }
+      ], exp: "c) Sai. d) Sai (≈ 0,63 s)." },
+
+      // ---------------- ĐỀ 1 (25 câu) ----------------
+      { id: "d1-1", exam: "Đề 1", type: "mcq", q: "Câu 1. Trong phòng thực hành Vật lí, việc làm đúng quy tắc an toàn là", opts: ["Dùng tay ướt cắm phích điện.", "Đọc kĩ hướng dẫn, kiểm tra dụng cụ và báo giáo viên khi thấy dây điện bị hở.", "Tự ý tăng hiệu điện thế.", "Đùa nghịch với vật nặng."], ans: 1, exp: "Kiểm tra và báo giáo viên." },
+      { id: "d1-2", exam: "Đề 1", type: "mcq", q: "Câu 2. Phát biểu đúng về độ dịch chuyển và quãng đường:", opts: ["Luôn bằng nhau.", "Quãng đường là vectơ.", "Chỉ phụ thuộc hình dạng đường.", "Độ dịch chuyển là vectơ nối đầu - cuối, quãng đường là độ dài đường đi."], ans: 3, exp: "Định nghĩa chuẩn." },
+      { id: "d1-3", exam: "Đề 1", type: "mcq", q: "Câu 3. Đồ thị (d - t) chuyển động thẳng có đỉnh d = 4 m tại t = 2 s. Tốc độ trong 2 s đầu là", opts: ["2 m/s.", "1 m/s.", "4 m/s.", "0,5 m/s."], ans: 0, exp: "v = 4/2 = 2 m/s." },
+      { id: "d1-4", exam: "Đề 1", type: "mcq", q: "Câu 4. Gia tốc chuyển động thẳng biến đổi đều cho biết", opts: ["quãng đường/giây.", "vị trí.", "mức độ thay đổi vận tốc của vật trong một đơn vị thời gian.", "lực bằng 0."], ans: 2, exp: "a = Δv/Δt." },
+      { id: "d1-5", exam: "Đề 1", type: "mcq", q: "Câu 5. Ném ngang từ độ cao h, nhận xét đúng là", opts: ["Ngang nhanh dần đều.", "Theo phương thẳng đứng rơi tự do, theo phương ngang chuyển động thẳng đều.", "Thời gian phụ thuộc v₀.", "Quỹ đạo thẳng xiên."], ans: 1, exp: "Thành phần ngang thẳng đều, đứng rơi tự do." },
+      { id: "d1-6", exam: "Đề 1", type: "mcq", q: "Câu 6. Độ lớn hợp lực F₁, F₂ hợp góc α phụ thuộc vào", opts: ["độ lớn của hai lực và góc giữa hai lực.", "chỉ lực lớn hơn.", "chỉ góc.", "khối lượng."], ans: 0, exp: "F = √(F₁²+F₂²+2F₁F₂cosα)." },
+      { id: "d1-7", exam: "Đề 1", type: "mcq", q: "Câu 7. Hai lực vuông góc 6 N và 8 N. Hợp lực là", opts: ["2 N.", "14 N.", "48 N.", "10 N."], ans: 3, exp: "10 N." },
+      { id: "d1-8", exam: "Đề 1", type: "mcq", q: "Câu 8. Tổng hợp hai lực đồng quy theo quy tắc", opts: ["Quy tắc hình bình hành.", "Cộng trực tiếp.", "Lấy hiệu.", "Giữ lực lớn."], ans: 0, exp: "Quy tắc hình bình hành." },
+      { id: "d1-9", exam: "Đề 1", type: "mcq", q: "Câu 9. Hai lực ngược chiều 70 N và 30 N. Hợp lực là", opts: ["40 N.", "100 N.", "21 N.", "2,3 N."], ans: 0, exp: "40 N." },
+      { id: "d1-10", exam: "Đề 1", type: "mcq", q: "Câu 10. Theo định luật I Newton, vật tiếp tục thẳng đều khi", opts: ["có lực không đổi.", "hợp lực tác dụng lên vật bằng không.", "ma sát lớn.", "mặt nghiêng."], ans: 1, exp: "F_hl = 0." },
+      { id: "d1-11", exam: "Đề 1", type: "mcq", q: "Câu 11. Định luật II Newton cho biết gia tốc", opts: ["cùng hướng vận tốc.", "tỉ lệ nghịch lực.", "cùng hướng với hợp lực, tỉ lệ thuận hợp lực và tỉ lệ nghịch khối lượng.", "chỉ phụ thuộc khối lượng."], ans: 2, exp: "a⃗ = F⃗/m." },
+      { id: "d1-12", exam: "Đề 1", type: "mcq", q: "Câu 12. Vật 5 kg chịu hợp lực 20 N. Gia tốc là", opts: ["4 m/s².", "0,25 m/s².", "15 m/s².", "100 m/s²."], ans: 0, exp: "4 m/s²." },
+      { id: "d1-13", exam: "Đề 1", type: "mcq", q: "Câu 13. Lực tường tác dụng lên người và lực người đẩy tường", opts: ["cùng chiều.", "cân bằng.", "khác nhau.", "cùng độ lớn, ngược chiều và đặt lên hai vật khác nhau."], ans: 3, exp: "Định luật III Newton." },
+      { id: "d1-14", exam: "Đề 1", type: "mcq", q: "Câu 14. Vật 2 kg treo dây đứng yên (g = 10 m/s²). Lực căng dây là", opts: ["2 N.", "5 N.", "20 N.", "0 N."], ans: 2, exp: "20 N." },
+      { id: "d1-15", exam: "Đề 1", type: "mcq", q: "Câu 15. Quán tính là tính chất", opts: ["khi chuyển động nhanh.", "luôn nhanh dần.", "chỉ vật lớn.", "bảo toàn trạng thái đứng yên hoặc chuyển động thẳng đều khi hợp lực bằng không."], ans: 3, exp: "Định nghĩa quán tính." },
+      { id: "d1-16", exam: "Đề 1", type: "mcq", q: "Câu 16. Lực ma sát trượt xuất hiện khi", opts: ["chưa trượt.", "hai bề mặt tiếp xúc trượt lên nhau.", "trong không khí.", "đứng yên."], ans: 1, exp: "Trượt lên nhau." },
+      { id: "d1-17", exam: "Đề 1", type: "mcq", q: "Câu 17. Mục đích chính của việc học Vật lí là", opts: ["nhớ công thức.", "chế tạo điện tử.", "hiểu các hiện tượng tự nhiên và vận dụng vào đời sống, kĩ thuật.", "thay thế môn khác."], ans: 2, exp: "Hiểu và vận dụng." },
+      { id: "d1-18", exam: "Đề 1", type: "mcq", q: "Câu 18. Đi 800 m hết 400 s. Tốc độ trung bình là", opts: ["2 m/s.", "0,5 m/s.", "400 m/s.", "1200 m/s."], ans: 0, exp: "2 m/s." },
+      { id: "d1-19", exam: "Đề 1", type: "mcq", q: "Câu 19. Hai lực ngược chiều 70 N và 30 N. Hợp lực là", opts: ["40 N.", "100 N.", "21 N.", "2,3 N."], ans: 0, exp: "40 N." },
+      { id: "d1-20", exam: "Đề 1", type: "mcq", q: "Câu 20. Phép đo gián tiếp là", opts: ["thước thẳng.", "Đo tốc độ từ quãng đường và thời gian.", "cân.", "nhiệt kế."], ans: 1, exp: "Đo gián tiếp." },
+      { id: "d1-21", exam: "Đề 1", type: "mcq", q: "Câu 21. Phù hợp định luật I Newton:", opts: ["tự mất quán tính.", "luôn cần lực đẩy.", "không ma sát vẫn dừng.", "Nếu hợp lực tác dụng bằng không, quả bóng giữ nguyên vận tốc."], ans: 3, exp: "Định luật I Newton." },
+      { id: "d1-22", exam: "Đề 1", type: "mcq", q: "Câu 22. Vận động viên đạp thành bể, cặp lực - phản lực là", opts: ["đạp và trọng lực.", "lực chân đạp vào thành bể và lực thành bể tác dụng lên chân.", "thành bể và nước.", "trọng lực và nước."], ans: 1, exp: "Định luật III Newton." },
+      { id: "d1-23", exam: "Đề 1", type: "tf", q: "Câu 23. Xét tính đúng sai về ba định luật Newton:", stmts: [
+        { text: "a) Vật đứng yên giữ nguyên nếu hợp lực bằng 0.", ans: true },
+        { text: "b) Cùng hợp lực, khối lượng càng lớn gia tốc càng lớn.", ans: false },
+        { text: "c) Lực và phản lực đặt lên hai vật khác nhau nên không triệt tiêu.", ans: true },
+        { text: "d) Vật 2 kg chịu 10 N có gia tốc 4 m/s².", ans: false }
+      ], exp: "b) Sai. d) Sai." },
+      { id: "d1-24", exam: "Đề 1", type: "tf", q: "Câu 24. Xét tính đúng sai về ba định luật Newton:", stmts: [
+        { text: "a) Chỉ có quán tính khi chuyển động.", ans: false },
+        { text: "b) Gia tốc tỉ lệ thuận hợp lực, tỉ lệ nghịch khối lượng.", ans: true },
+        { text: "c) Lực và phản lực là hai lực cân bằng.", ans: false },
+        { text: "d) Vật 4 kg chịu 12 N có gia tốc 3 m/s².", ans: true }
+      ], exp: "a) Sai. c) Sai." },
+      { id: "d1-25", exam: "Đề 1", type: "tf", q: "Câu 25. Hộp 2 kg treo dây, dây đứt (g = 10 m/s²):", stmts: [
+        { text: "a) Sau khi đứt, rơi với vận tốc không đổi.", ans: false },
+        { text: "b) Trọng lực trước và sau khi đứt cùng độ lớn.", ans: true },
+        { text: "c) Khi đứng yên, lực căng bằng trọng lực.", ans: true },
+        { text: "d) Sau 2 s, tốc độ là 15 m/s.", ans: false }
+      ], exp: "a) Sai. d) Sai." },
+
+      // ---------------- ĐỀ ÔN II (51 câu) ----------------
+      { id: "d2-1", exam: "Đề ôn II", type: "mcq", q: "Câu 1. Đối tượng nghiên cứu của vật lí là", opts: ["các dạng vật chất.", "các dạng năng lượng.", "các dạng vật chất và năng lượng.", "các định luật."], ans: 2, exp: "Vật chất và năng lượng." },
+      { id: "d2-2", exam: "Đề ôn II", type: "mcq", q: "Câu 2. Nguyên nhân khiến A-ri-xtốt mắc sai lầm là", opts: ["Khoa học chưa phát triển.", "Quá tự tin.", "Không ai giúp.", "Ông không làm thí nghiệm để kiểm tra quan điểm của mình."], ans: 3, exp: "Thiếu thực nghiệm." },
+      { id: "d2-3", exam: "Đề ôn II", type: "mcq", q: "Câu 3. Không phải biểu hiện phát triển năng lực Vật lí:", opts: ["Kiến thức cơ bản.", "Vận dụng đời sống.", "Định hướng nghề nghiệp.", "Không tuân thủ các quy tắc an toàn khi làm thí nghiệm."], ans: 3, exp: "Sai quy tắc an toàn." },
+      { id: "d2-4", exam: "Đề ôn II", type: "mcq", q: "Câu 4. Sắp xếp đúng 5 bước phương pháp thực nghiệm:", opts: ["Dự đoán trước.", "Quan sát trước.", "Xác định vấn đề, quan sát, dự đoán, thí nghiệm, kết luận.", "Thí nghiệm trước."], ans: 2, exp: "Thứ tự chuẩn." },
+      { id: "d2-5", exam: "Đề ôn II", type: "mcq", q: "Câu 5. Sắp xếp đúng phương pháp mô hình:", opts: ["Kiểm tra trước.", "Giả thuyết trước.", "Kết luận trước.", "Xác định đối tượng cần mô hình hóa, đưa ra giả thuyết, kiểm tra, kết luận."], ans: 3, exp: "Thứ tự chuẩn." },
+      { id: "d2-6", exam: "Đề ôn II", type: "mcq", q: "Câu 6. Đáp án sai về an toàn phóng xạ:", opts: ["Giảm thời gian.", "Tăng khoảng cách.", "Che chắn.", "Mang áo phòng hộ và không cần đeo mặt nạ."], ans: 3, exp: "Cần bảo hộ đầy đủ." },
+      { id: "d2-7", exam: "Đề ôn II", type: "mcq", q: "Câu 7. Bán kính R = 10,0 ± 0,5 cm. Sai số tương đối chu vi là", opts: ["0,05%.", "5%.", "10%.", "25%."], ans: 1, exp: "5%." },
+      { id: "d2-8", exam: "Đề ôn II", type: "mcq", q: "Câu 8. Xe hãm phanh dừng lại (chiều dương là chiều chuyển động):", opts: ["a > 0, v > 0.", "a < 0, v < 0.", "a > 0, v < 0.", "a < 0, v > 0."], ans: 3, exp: "a < 0, v > 0." },
+      { id: "d2-9", exam: "Đề ôn II", type: "mcq", q: "Câu 9. Độ dịch chuyển và quãng đường có độ lớn bằng nhau khi", opts: ["chuyển động thẳng và không đổi chiều.", "đổi chiều 1 lần.", "tròn.", "đổi chiều 2 lần."], ans: 0, exp: "Thẳng không đổi chiều." },
+      { id: "d2-10", exam: "Đề ôn II", type: "mcq", q: "Câu 10. Độ dịch chuyển chuyển động thẳng", opts: ["Có thể nhận giá trị âm, dương hoặc bằng không.", "Chỉ âm.", "Bằng 0.", "Chỉ dương."], ans: 0, exp: "Âm, dương hoặc 0." },
+      { id: "d2-11", exam: "Đề ôn II", type: "mcq", q: "Câu 11. Công thức cộng vận tốc:", opts: ["Vận tốc tuyệt đối bằng tổng vectơ tương đối và kéo theo.", "Ngược lại.", "Hiệu.", "Tích."], ans: 0, exp: "v⃗₁₃ = v⃗₁₂ + v⃗₂₃." },
+      { id: "d2-12", exam: "Đề ôn II", type: "mcq", q: "Câu 12. Không đúng về rơi tự do:", opts: ["Chỉ dưới trọng lực.", "Cùng gia tốc.", "Trong quá trình rơi tự do, vận tốc không đổi cả hướng và độ lớn.", "Gia tốc không đổi."], ans: 2, exp: "Vận tốc tăng dần." },
+      { id: "d2-13", exam: "Đề ôn II", type: "mcq", q: "Câu 13. Thời gian rơi ném ngang phụ thuộc", opts: ["Độ cao từ chỗ ném đến mặt đất.", "Khối lượng.", "Vận tốc ném.", "Thời điểm."], ans: 0, exp: "t = √(2h/g)." },
+      { id: "d2-14", exam: "Đề ôn II", type: "mcq", q: "Câu 14. Đại lượng đặc trưng mức quán tính là", opts: ["trọng lượng.", "khối lượng.", "vận tốc.", "lực."], ans: 1, exp: "Khối lượng." },
+      { id: "d2-15", exam: "Đề ôn II", type: "mcq", q: "Câu 15. Cặp lực - phản lực", opts: ["cùng một vật.", "tác dụng vào hai vật khác nhau.", "không bằng nhau.", "không cùng giá."], ans: 1, exp: "Hai vật khác nhau." },
+      { id: "d2-16", exam: "Đề ôn II", type: "mcq", q: "Câu 16. Lực ngựa kéo và trọng lực không bằng nhau vì", opts: ["đều tác dụng lên xe ngựa nhưng gây ra hai gia tốc khác nhau.", "cùng gia tốc.", "khác vật.", "trực đối."], ans: 0, exp: "Không phải cặp lực - phản lực." },
+      { id: "d2-17", exam: "Đề ôn II", type: "mcq", q: "Câu 17. Phát biểu đúng nhất:", opts: ["Trùng chuyển động.", "Trùng biến dạng.", "Hướng của lực trùng với hướng của gia tốc mà lực truyền cho vật.", "Thẳng đều không đổi."], ans: 2, exp: "a⃗ cùng hướng F⃗." },
+      { id: "d2-18", exam: "Đề ôn II", type: "mcq", q: "Câu 18. Chọn phát biểu đúng:", opts: ["Phụ thuộc diện tích.", "Lực ma sát trượt phụ thuộc vào vật liệu và tình trạng của hai mặt tiếp xúc.", "Không phụ thuộc áp lực.", "Không phụ thuộc khối lượng."], ans: 1, exp: "Vật liệu và bề mặt." },
+      { id: "d2-19", exam: "Đề ôn II", type: "mcq", q: "Câu 19. Định luật I Newton cho biết", opts: ["cân bằng.", "Quán tính của mọi vật.", "trọng lượng.", "triệt tiêu."], ans: 1, exp: "Quán tính." },
+      { id: "d2-20", exam: "Đề ôn II", type: "mcq", q: "Câu 20. Theo định luật I Niu-tơn:", opts: ["phản lực.", "dừng lại.", "giữ nguyên trạng thái đứng yên hoặc chuyển động thẳng đều nếu hợp lực bằng 0.", "không thể chuyển động."], ans: 2, exp: "Định luật I Newton." },
+      { id: "d2-21", exam: "Đề ôn II", type: "mcq", q: "Câu 21. Giật nhanh tờ giấy dưới cốc nước:", opts: ["tờ giấy rời khỏi cốc nước mà cốc nước vẫn không đổ.", "cốc đi theo.", "hai hướng.", "đứt giấy."], ans: 0, exp: "Quán tính." },
+      { id: "d2-22", exam: "Đề ôn II", type: "mcq", q: "Câu 22. Vật đứng yên hoặc thẳng đều khi", opts: ["các lực tác dụng vào vật cân bằng nhau", "cùng chiều.", "ngược chiều khác độ lớn.", "vuông góc."], ans: 0, exp: "Cân bằng." },
+      { id: "d2-23", exam: "Đề ôn II", type: "mcq", q: "Câu 23. Phương trình định luật II Newton:", opts: ["m.a⃗ + F⃗ = 0.", "m.a⃗ - F⃗ = 0.", "F⃗ = a.m⃗.", "F⃗ = m.a⃗."], ans: 3, exp: "F⃗ = m.a⃗." },
+      { id: "d2-24", exam: "Đề ôn II", type: "mcq", q: "Câu 24. Phát biểu đúng về định luật II Newton:", opts: ["chuyển động theo hướng lực.", "lực nhỏ gia tốc lớn.", "Với cùng một lực, khối lượng càng lớn gia tốc càng nhỏ.", "ngược chiều."], ans: 2, exp: "a = F/m." },
+      { id: "d2-25", exam: "Đề ôn II", type: "mcq", q: "Câu 25. Bóng 500 g chịu lực 250 N. Gia tốc là", opts: ["2 m/s².", "0,002 m/s².", "0,5 m/s².", "500 m/s²."], ans: 3, exp: "500 m/s²." },
+      { id: "d2-26", exam: "Đề ôn II", type: "mcq", q: "Câu 26. Phát biểu sai về định luật III Newton:", opts: ["luôn có phản lực.", "trực đối.", "Lực và phản lực làm thành một cặp lực cân bằng.", "hai vật khác nhau."], ans: 2, exp: "Không cân bằng." },
+      { id: "d2-27", exam: "Đề ôn II", type: "mcq", q: "Câu 27. Sai khi nói về trọng lực:", opts: ["điểm đặt trọng tâm.", "lực hút Trái Đất.", "Trọng lực tỉ lệ nghịch với khối lượng.", "P⃗ = m.g⃗."], ans: 2, exp: "Tỉ lệ thuận." },
+      { id: "d2-28", exam: "Đề ôn II", type: "mcq", q: "Câu 28. Hệ số ma sát trượt", opts: ["không có đơn vị.", "bằng ma sát nghỉ.", "max = 1.", "không phụ thuộc vật liệu."], ans: 0, exp: "Không có đơn vị." },
+      { id: "d2-29", exam: "Đề ôn II", type: "mcq", q: "Câu 29. Khi lực ép tăng thì hệ số ma sát", opts: ["giảm.", "tăng.", "không thay đổi.", "không xác định."], ans: 2, exp: "Không đổi." },
+      { id: "d2-30", exam: "Đề ôn II", type: "mcq", q: "Câu 30. Kéo vật 2 kg bằng lực 2 N đều (g = 10 m/s²). μ =", opts: ["0,1.", "2.", "0,3.", "1."], ans: 0, exp: "0,1." },
+      { id: "d2-31", exam: "Đề ôn II", type: "mcq", q: "Câu 31. Hạn chế sai số bằng cách", opts: ["thao tác đúng, thiết bị phù hợp, đo nhiều lần.", "chỉ thao tác.", "chỉ thiết bị.", "chỉ đo nhiều lần."], ans: 0, exp: "Cả 3." },
+      { id: "d2-32", exam: "Đề ôn II", type: "mcq", q: "Câu 32. Phát biểu đúng về sai số:", opts: ["tỉ đối lớn càng chính xác.", "tích.", "Sai số tỉ đối của tích/thương bằng tổng sai số tỉ đối.", "hiệu."], ans: 2, exp: "Quy tắc sai số." },
+      { id: "d2-33", exam: "Đề ôn II", type: "mcq", q: "Câu 33. Đọc trực tiếp trên dụng cụ đo gọi là", opts: ["gián tiếp.", "phép đo trực tiếp.", "dự đoán.", "ngẫu nhiên."], ans: 1, exp: "Đo trực tiếp." },
+      { id: "d2-34", exam: "Đề ôn II", type: "mcq", q: "Câu 34. Đúng về độ dịch chuyển và quãng đường:", opts: ["đều vô hướng.", "Độ dịch chuyển là vectơ, quãng đường là vô hướng.", "đều vectơ.", "đều không âm."], ans: 1, exp: "Định nghĩa." },
+      { id: "d2-35", exam: "Đề ôn II", type: "mcq", q: "Câu 35. Đúng về lực căng dây:", opts: ["Lực căng là lực sợi dây tác dụng vào quả nặng và móc.", "tác dụng vào dây.", "hướng ra ngoài.", "lớn hơn ở quả nặng."], ans: 0, exp: "Dây tác dụng lên vật và móc." },
+      { id: "d2-36", exam: "Đề ôn II", type: "mcq", q: "Câu 36. Bi A thả, bi B ném ngang cùng độ cao:", opts: ["A trước.", "A sau.", "Cả hai chạm đất cùng lúc.", "Chưa đủ thông tin."], ans: 2, exp: "Cùng thời gian rơi." },
+      { id: "d2-37", exam: "Đề ôn II", type: "mcq", q: "Câu 37. Vật ném ngang chịu tác dụng", opts: ["lực ném và trọng lực.", "lực cản không khí và trọng lực.", "ma sát.", "đàn hồi."], ans: 1, exp: "Cản không khí và trọng lực." },
+      { id: "d2-38", exam: "Đề ôn II", type: "mcq", q: "Câu 38. Ném ngang bay xa hơn khi", opts: ["v₀ và m lớn.", "m lớn.", "m nhỏ.", "v₀ và độ cao ban đầu lớn hơn."], ans: 3, exp: "L = v₀·√(2h/g)." },
+      { id: "d2-39", exam: "Đề ôn II", type: "mcq", q: "Câu 39. Xe rẽ phải, hành khách theo quán tính", opts: ["nghiêng phải.", "Nghiêng sang trái.", "ngã sau.", "chúi trước."], ans: 1, exp: "Nghiêng trái." },
+      { id: "d2-40", exam: "Đề ôn II", type: "mcq", q: "Câu 40. Mất hết lực, vật sẽ", opts: ["dừng ngay.", "đổi hướng.", "chậm dần.", "tiếp tục chuyển động theo hướng cũ với vận tốc ban đầu."], ans: 3, exp: "Định luật I." },
+      { id: "d2-41", exam: "Đề ôn II", type: "mcq", q: "Câu 41. Định luật I Newton cho nhận biết", opts: ["cân bằng.", "Quán tính của mọi vật.", "trọng lượng.", "triệt tiêu."], ans: 1, exp: "Quán tính." },
+      { id: "d2-42", exam: "Đề ôn II", type: "mcq", q: "Câu 42. Vật 3 m/s mất hết lực:", opts: ["tiếp tục chuyển động theo hướng cũ với vận tốc 3 m/s.", "dừng ngay.", "đổi hướng.", "chậm dần."], ans: 0, exp: "Giữ nguyên 3 m/s." },
+      { id: "d2-43", exam: "Đề ôn II", type: "mcq", q: "Câu 43. Chuyển động theo quán tính:", opts: ["tròn đều.", "quỹ đạo thẳng.", "Vật chuyển động thẳng đều.", "rơi tự do."], ans: 2, exp: "Thẳng đều." },
+      { id: "d2-44", exam: "Đề ôn II", type: "mcq", q: "Câu 44. Phát biểu sai:", opts: ["a cùng hướng F.", "Chiều của vectơ gia tốc chỉ chiều chuyển động của vật.", "a lớn biến đổi nhanh.", "a tỉ lệ F, nghịch m."], ans: 1, exp: "Không nhất thiết trùng chiều chuyển động." },
+      { id: "d2-45", exam: "Đề ôn II", type: "mcq", q: "Câu 45. Định luật II Newton cho biết:", opts: ["Lực là nguyên nhân làm xuất hiện gia tốc của vật.", "gây chuyển động.", "m và v.", "khối lượng riêng."], ans: 0, exp: "Gây gia tốc." },
+      { id: "d2-46", exam: "Đề ôn II", type: "mcq", q: "Câu 46. Sai về định luật II Newton:", opts: ["cùng hướng.", "tỉ lệ thuận.", "tỉ lệ nghịch.", "Vật luôn chuyển động theo hướng của lực tác dụng."], ans: 3, exp: "Sai." },
+      { id: "d2-47", exam: "Đề ôn II", type: "mcq", q: "Câu 47. Khối lượng không ảnh hưởng đến", opts: ["gia tốc.", "vận tốc.", "Cả phương, chiều và độ lớn của lực tác dụng lên vật.", "quán tính."], ans: 2, exp: "Không ảnh hưởng lực tác dụng." },
+      { id: "d2-48", exam: "Đề ôn II", type: "mcq", q: "Câu 48. Cặp lực và phản lực", opts: ["Tác dụng vào hai vật khác nhau.", "cùng vật.", "không bằng nhau.", "không cùng giá."], ans: 0, exp: "Hai vật khác nhau." },
+      { id: "d2-49", exam: "Đề ôn II", type: "mcq", q: "Câu 49. Sai về lực và phản lực:", opts: ["ngược chiều cùng phương.", "cùng độ lớn và cùng chiều.", "cùng phương cùng độ lớn.", "khác điểm đặt."], ans: 1, exp: "Ngược chiều." },
+      { id: "d2-50", exam: "Đề ôn II", type: "mcq", q: "Câu 50. Công thức lực và phản lực:", opts: ["F⃗_AB + F⃗_BA = 0⃗", "F_AB = -F_BA", "F⃗_AB = -F⃗_BA", "F⃗_AB = -F⃗_BA = 0⃗"], ans: 2, exp: "F⃗_AB = -F⃗_BA." },
+      { id: "d2-51", exam: "Đề ôn II", type: "mcq", q: "Câu 51. Sai về định luật III Newton:", opts: ["luôn có phản lực.", "trực đối.", "Là hai lực cân bằng tác dụng lên cùng một vật.", "không đồng thời."], ans: 2, exp: "Không phải cặp lực cân bằng." }
+    ];
+
+    /* =====================================================================
+     * TRẠNG THÁI ỨNG DỤNG
+     * ===================================================================== */
+    let customData = [];
+    let quizData = [];
+    let orderIds = [];
+    let answers = {}; // mcq: idx | tf: { checked: bool, sel: {0..3: bool} }
+    let currentExam = "ALL";
+    let currentType = "ALL";
+    let currentIndex = 0;
+    let soundOn = true;
+    let audioCtx = null;
+
+    function showToast(msg, tone = "info") {
+      const el = document.getElementById("toast");
+      const box = document.getElementById("toastMsg");
+      const cls = tone === "ok" ? "border-[#22c55e]/60 text-[#22c55e]"
+        : tone === "err" ? "border-[#ef4444]/60 text-[#ef4444]"
+        : "border-[#38bdf8]/60 text-[#38bdf8]";
+      box.className = `px-4 py-3 rounded-xl bg-[#1e293b] border text-sm font-medium shadow-2xl ${cls}`;
+      box.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add("hidden"), 2400);
+    }
+
+    function playTone(ok) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.connect(g); g.connect(audioCtx.destination);
+        if (ok) {
+          o.type = "sine";
+          o.frequency.setValueAtTime(587.33, audioCtx.currentTime);
+          o.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.12);
+          g.gain.setValueAtTime(0.08, audioCtx.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.22);
+        } else {
+          o.type = "triangle";
+          o.frequency.setValueAtTime(220, audioCtx.currentTime);
+          o.frequency.linearRampToValueAtTime(140, audioCtx.currentTime + 0.16);
+          g.gain.setValueAtTime(0.09, audioCtx.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.2);
+        }
+        o.start(); o.stop(audioCtx.currentTime + 0.24);
+      } catch (_) {}
+    }
+
+    function loadData() {
+      const banner = document.getElementById("errorBanner");
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        customData = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(customData)) customData = [];
+        quizData = [...defaultQuizData, ...customData];
+        orderIds = quizData.map(q => q.id);
+        banner.classList.add("hidden");
+      } catch (err) {
+        customData = [];
+        quizData = [...defaultQuizData];
+        orderIds = quizData.map(q => q.id);
+        banner.textContent = "Cảnh báo: Dữ liệu lưu trữ bị lỗi nên đã khôi phục bộ đề mặc định. (" + err.message + ")";
+        banner.classList.remove("hidden");
+      }
+    }
+
+    function getFiltered() {
+      const map = new Map(quizData.map(q => [q.id, q]));
+      return orderIds
+        .map(id => map.get(id))
+        .filter(q => q && (currentExam === "ALL" || q.exam === currentExam) && (currentType === "ALL" || q.type === currentType));
+    }
+
+    function updateTabs() {
+      document.querySelectorAll(".exam-btn").forEach(b => {
+        const active = b.dataset.exam === currentExam;
+        b.className = active
+          ? "exam-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer bg-[#38bdf8]/20 text-[#38bdf8] border-[#38bdf8]"
+          : "exam-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer bg-[#1e293b] text-slate-400 border-slate-700 hover:text-white";
+      });
+      document.querySelectorAll(".type-btn").forEach(b => {
+        const active = b.dataset.type === currentType;
+        b.className = active
+          ? "type-btn px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-[#38bdf8] text-[#0f172a]"
+          : "type-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-400 hover:text-white";
+      });
+    }
+
+    function computeStats(list) {
+      let done = 0, right = 0, wrong = 0;
+      list.forEach(q => {
+        const a = answers[q.id];
+        if (q.type === "mcq") {
+          if (a !== undefined) {
+            done++;
+            if (a === q.ans) right++; else wrong++;
+          }
+        } else if (q.type === "tf" && a && a.checked) {
+          done++;
+          if (q.stmts.every((s, i) => a.sel[i] === s.ans)) right++; else wrong++;
+        }
+      });
+      return { total: list.length, done, right, wrong };
+    }
+
+    function render() {
+      updateTabs();
+      const list = getFiltered();
+      if (currentIndex >= list.length) currentIndex = Math.max(0, list.length - 1);
+
+      document.getElementById("badgeCount").textContent = `${list.length} / ${quizData.length} câu`;
+
+      const st = computeStats(list);
+      document.getElementById("statDone").textContent = st.done;
+      document.getElementById("statTotal").textContent = st.total;
+      document.getElementById("statRight").textContent = st.right;
+      document.getElementById("statWrong").textContent = st.wrong;
+      const score = st.total > 0 ? ((st.right / st.total) * 10).toFixed(1) : "0.0";
+      document.getElementById("statScore").textContent = score;
+      document.getElementById("progressBar").style.width = `${st.total > 0 ? (st.done / st.total) * 100 : 0}%`;
+
+      const stage = document.getElementById("questionStage");
+      if (list.length === 0) {
+        stage.innerHTML = `<div class="bg-[#1e293b] border border-slate-700 rounded-2xl p-10 text-center text-slate-400">Không có câu hỏi nào khớp bộ lọc.</div>`;
+        document.getElementById("navIndexText").textContent = "Câu 0 / 0";
+        document.getElementById("prevBtn").disabled = true;
+        document.getElementById("nextBtn").disabled = true;
+        document.getElementById("questionNav").innerHTML = "";
+        return;
+      }
+
+      const q = list[currentIndex];
+      document.getElementById("navIndexText").textContent = `Câu ${currentIndex + 1} / ${list.length}`;
+      document.getElementById("prevBtn").disabled = currentIndex === 0;
+      document.getElementById("nextBtn").disabled = currentIndex === list.length - 1;
+
+      const letters = ["A", "B", "C", "D"];
+      let body = "";
+      let expVisible = false;
+
+      if (q.type === "mcq") {
+        const picked = answers[q.id];
+        const done = picked !== undefined;
+        expVisible = done;
+        body = `<div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">` + q.opts.map((opt, i) => {
+          let cls = "bg-[#0f172a] border-slate-700 text-slate-200 hover:border-[#38bdf8]";
+          if (done) {
+            if (i === q.ans) cls = "bg-[#22c55e]/15 border-[#22c55e] text-emerald-200";
+            else if (i === picked) cls = "bg-[#ef4444]/15 border-[#ef4444] text-rose-200";
+            else cls = "bg-[#0f172a]/50 border-slate-800 text-slate-500";
+          }
+          return `
+            <button type="button" data-mcq="${i}" ${done ? "disabled" : ""}
+              class="flex items-start gap-3 p-3.5 rounded-xl border text-left transition ${cls} ${done ? "cursor-default" : "cursor-pointer"}">
+              <span class="shrink-0 w-7 h-7 rounded-lg bg-slate-800 text-[#38bdf8] font-bold text-xs flex items-center justify-center">${letters[i]}</span>
+              <span class="text-sm leading-relaxed">${escapeHtml(opt)}</span>
+            </button>`;
+        }).join("") + `</div>`;
+      } else {
+        const cur = answers[q.id] || { checked: false, sel: {} };
+        expVisible = cur.checked;
+        body = `<div class="space-y-2.5 mt-4">` + q.stmts.map((s, i) => {
+          const v = cur.sel[i];
+          const okRow = cur.checked && v === s.ans;
+          const rowCls = cur.checked ? (okRow ? "border-[#22c55e]/60 bg-[#22c55e]/5" : "border-[#ef4444]/60 bg-[#ef4444]/5") : "border-slate-800 bg-[#0f172a]/70";
+          const tCls = v === true ? "bg-[#38bdf8] text-[#0f172a] border-[#38bdf8]" : "bg-slate-800 text-slate-300 border-slate-700";
+          const fCls = v === false ? "bg-[#38bdf8] text-[#0f172a] border-[#38bdf8]" : "bg-slate-800 text-slate-300 border-slate-700";
+          return `
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl border ${rowCls}">
+              <div class="text-sm text-slate-200">${escapeHtml(s.text)} ${cur.checked ? `<span class="ml-1 text-xs font-bold ${okRow ? "text-[#22c55e]" : "text-[#ef4444]"}">(Đáp án: ${s.ans ? "Đúng" : "Sai"})</span>` : ""}</div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" data-tf-i="${i}" data-tf-v="true" ${cur.checked ? "disabled" : ""} class="px-3 py-1.5 rounded-lg text-xs font-bold border ${tCls} cursor-pointer">Đúng</button>
+                <button type="button" data-tf-i="${i}" data-tf-v="false" ${cur.checked ? "disabled" : ""} class="px-3 py-1.5 rounded-lg text-xs font-bold border ${fCls} cursor-pointer">Sai</button>
+              </div>
+            </div>`;
+        }).join("") + `
+          <div class="pt-2">
+            <button type="button" id="checkTfBtn" ${cur.checked ? "disabled" : ""} class="px-4 py-2 rounded-xl bg-[#22c55e] hover:bg-emerald-400 text-[#0f172a] text-xs sm:text-sm font-bold disabled:opacity-50 cursor-pointer">
+              ${cur.checked ? "Đã chấm Đúng/Sai" : "Kiểm tra Đúng/Sai"}
+            </button>
+          </div>
+        </div>`;
+      }
+
+      const expHtml = expVisible && q.exp
+        ? `<div class="mt-4 p-3.5 rounded-xl bg-[#38bdf8]/10 border border-[#38bdf8]/35 text-sm text-sky-100 animate-fade">
+            <strong class="text-[#38bdf8]">💡 Giải thích:</strong> ${escapeHtml(q.exp)}
+          </div>` : "";
+
+      stage.innerHTML = `
+        <article class="bg-[#1e293b] border border-slate-700/90 rounded-2xl p-5 sm:p-6 shadow-xl animate-fade">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#0f172a] text-[#38bdf8] border border-[#38bdf8]/40">${escapeHtml(q.exam)}</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300">${q.type === "mcq" ? "Trắc nghiệm" : "Đúng / Sai"}</span>
+          </div>
+          <h2 class="text-base sm:text-lg font-bold text-white leading-snug">${escapeHtml(q.q)}</h2>
+          ${body}
+          ${expHtml}
+        </article>`;
+
+      // Gắn sự kiện MCQ
+      stage.querySelectorAll("[data-mcq]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.mcq);
+          answers[q.id] = idx;
+          playTone(idx === q.ans);
+          render();
+        });
+      });
+
+      // Gắn sự kiện TF
+      stage.querySelectorAll("[data-tf-i]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.dataset.tfI);
+          const v = btn.dataset.tfV === "true";
+          if (!answers[q.id]) answers[q.id] = { checked: false, sel: {} };
+          answers[q.id].sel[i] = v;
+          render();
+        });
+      });
+
+      const checkTfBtn = document.getElementById("checkTfBtn");
+      if (checkTfBtn) {
+        checkTfBtn.addEventListener("click", () => {
+          const cur = answers[q.id] || { checked: false, sel: {} };
+          if (Object.keys(cur.sel).length < q.stmts.length) {
+            showToast("Hãy chọn Đúng/Sai cho đủ 4 ý a, b, c, d!", "err");
+            return;
+          }
+          cur.checked = true;
+          answers[q.id] = cur;
+          const allOk = q.stmts.every((s, i) => cur.sel[i] === s.ans);
+          playTone(allOk);
+          render();
+        });
+      }
+
+      // Thanh điều hướng câu
+      const nav = document.getElementById("questionNav");
+      nav.innerHTML = list.map((item, idx) => {
+        const a = answers[item.id];
+        let cls = "bg-[#0f172a] text-slate-400 border-slate-700 hover:text-white";
+        if (item.type === "mcq" && a !== undefined) {
+          cls = a === item.ans ? "bg-[#22c55e]/20 text-[#22c55e] border-[#22c55e]/60" : "bg-[#ef4444]/20 text-[#ef4444] border-[#ef4444]/60";
+        } else if (item.type === "tf" && a && a.checked) {
+          const ok = item.stmts.every((s, i) => a.sel[i] === s.ans);
+          cls = ok ? "bg-[#22c55e]/20 text-[#22c55e] border-[#22c55e]/60" : "bg-[#ef4444]/20 text-[#ef4444] border-[#ef4444]/60";
+        }
+        if (idx === currentIndex) cls += " ring-2 ring-[#38bdf8] text-white";
+        return `<button type="button" data-go="${idx}" class="w-9 h-8 rounded-lg border text-xs font-bold transition cursor-pointer ${cls}">${idx + 1}</button>`;
+      }).join("");
+
+      nav.querySelectorAll("[data-go]").forEach(b => {
+        b.addEventListener("click", () => {
+          currentIndex = Number(b.dataset.go);
+          render();
+        });
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /* =====================================================================
+     * KHÓA KEY & SỰ KIỆN
+     * ===================================================================== */
+    function unlockApp() {
+      document.getElementById("lockScreen").classList.add("hidden");
+      document.getElementById("appShell").classList.remove("hidden");
+      render();
+    }
+
+    document.getElementById("keyForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = document.getElementById("keyInput").value.trim().toLowerCase();
+      if (val === ACCESS_KEY.toLowerCase()) {
+        sessionStorage.setItem(SESSION_KEY, "1");
+        document.getElementById("keyError").classList.add("hidden");
+        unlockApp();
+      } else {
+        const errEl = document.getElementById("keyError");
+        const card = document.getElementById("lockCard");
+        errEl.classList.remove("hidden");
+        card.classList.remove("animate-shake");
+        void card.offsetWidth;
+        card.classList.add("animate-shake");
+      }
+    });
+
+    document.getElementById("examTabs").addEventListener("click", (e) => {
+      const b = e.target.closest(".exam-btn");
+      if (!b) return;
+      currentExam = b.dataset.exam;
+      currentIndex = 0;
+      render();
+    });
+
+    document.getElementById("typeTabs").addEventListener("click", (e) => {
+      const b = e.target.closest(".type-btn");
+      if (!b) return;
+      currentType = b.dataset.type;
+      currentIndex = 0;
+      render();
+    });
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      if (currentIndex > 0) { currentIndex--; render(); }
+    });
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      const len = getFiltered().length;
+      if (currentIndex < len - 1) { currentIndex++; render(); }
+    });
+
+    document.getElementById("shuffleBtn").addEventListener("click", () => {
+      for (let i = orderIds.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [orderIds[i], orderIds[j]] = [orderIds[j], orderIds[i]];
+      }
+      currentIndex = 0;
+      render();
+      showToast("Đã trộn thứ tự câu hỏi.", "info");
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      answers = {};
+      currentIndex = 0;
+      render();
+      showToast("Đã làm lại bài.", "info");
+    });
+
+    document.getElementById("soundBtn").addEventListener("click", () => {
+      soundOn = !soundOn;
+      document.getElementById("soundBtn").textContent = soundOn ? "🔊 Âm thanh" : "🔇 Tắt tiếng";
+    });
+
+    // Tổng kết
+    document.getElementById("summaryBtn").addEventListener("click", () => {
+      const exams = ["Đề 4", "Đề III", "Đề 1", "Đề ôn II"];
+      const grid = document.getElementById("summaryGrid");
+      grid.innerHTML = exams.map(ex => {
+        const qs = quizData.filter(q => q.exam === ex);
+        const st = computeStats(qs);
+        const d10 = qs.length > 0 ? ((st.right / qs.length) * 10).toFixed(1) : "0.0";
+        return `
+          <div class="bg-[#0f172a] border border-slate-700 rounded-xl p-4">
+            <div class="font-bold text-[#38bdf8] mb-1">${ex}</div>
+            <div class="text-xs text-slate-300">Đã làm: <strong>${st.done}/${qs.length}</strong></div>
+            <div class="text-xs text-[#22c55e]">Đúng: <strong>${st.right}/${qs.length}</strong></div>
+            <div class="text-sm font-extrabold text-white mt-1">Điểm: ${d10}</div>
+          </div>`;
+      }).join("");
+      document.getElementById("summaryBox").classList.remove("hidden");
+    });
+    document.getElementById("closeSummaryBtn").addEventListener("click", () => {
+      document.getElementById("summaryBox").classList.add("hidden");
+    });
+
+    // Modal thêm câu hỏi
+    const addModal = document.getElementById("addModal");
+    document.getElementById("openAddBtn").addEventListener("click", () => { addModal.classList.remove("hidden"); addModal.classList.add("flex"); });
+    document.getElementById("closeAddBtn").addEventListener("click", () => { addModal.classList.add("hidden"); addModal.classList.remove("flex"); });
+    document.getElementById("cancelAddBtn").addEventListener("click", () => { addModal.classList.add("hidden"); addModal.classList.remove("flex"); });
+
+    document.getElementById("addType").addEventListener("change", (e) => {
+      const isTf = e.target.value === "tf";
+      document.getElementById("addMcqBox").classList.toggle("hidden", isTf);
+      document.getElementById("addTfBox").classList.toggle("hidden", !isTf);
+    });
+
+    document.getElementById("addForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const exam = document.getElementById("addExam").value;
+      const type = document.getElementById("addType").value;
+      const qText = document.getElementById("addText").value.trim();
+      const exp = document.getElementById("addExp").value.trim();
+      if (!qText) return;
+
+      const item = { id: "custom-" + Date.now(), exam, type, q: qText, exp };
+      if (type === "mcq") {
+        const opts = [0,1,2,3].map(i => document.getElementById("opt" + i).value.trim());
+        if (opts.some(x => !x)) { showToast("Nhập đủ 4 đáp án A, B, C, D!", "err"); return; }
+        item.opts = opts;
+        item.ans = Number(document.getElementById("optAns").value);
+      } else {
+        const stmts = [0,1,2,3].map(i => ({
+          text: document.getElementById("tf" + i).value.trim(),
+          ans: document.getElementById("tfAns" + i).value === "true"
+        }));
+        if (stmts.some(x => !x.text)) { showToast("Nhập đủ 4 ý a, b, c, d!", "err"); return; }
+        item.stmts = stmts;
+      }
+
+      customData.push(item);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(customData));
+      quizData.push(item);
+      orderIds.unshift(item.id);
+      currentIndex = 0;
+      document.getElementById("addForm").reset();
+      addModal.classList.add("hidden");
+      addModal.classList.remove("flex");
+      render();
+      showToast("Đã thêm câu hỏi mới!", "ok");
+    });
+
+    // Xuất / Nhập JSON / Đặt lại mặc định
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(quizData, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "vatli10_138_cau.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Đã xuất file JSON.", "ok");
+    });
+
+    document.getElementById("importJsonInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || "[]"));
+          if (!Array.isArray(parsed)) throw new Error("JSON phải là một mảng câu hỏi.");
+          customData = parsed;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(customData));
+          quizData = [...parsed];
+          orderIds = quizData.map(q => q.id);
+          answers = {};
+          currentIndex = 0;
+          render();
+          showToast(`Đã nhập ${parsed.length} câu hỏi.`, "ok");
+        } catch (err) {
+          showToast("Lỗi nhập JSON: " + err.message, "err");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+
+    document.getElementById("restoreDefaultBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      answers = {};
+      loadData();
+      currentIndex = 0;
+      render();
+      showToast("Đã khôi phục 138 câu hỏi mặc định.", "info");
+    });
+
+    // Khởi tạo
+    loadData();
+    if (sessionStorage.getItem(SESSION_KEY) === "1") {
+      unlockApp();
+    }
+  </script>
+</body>
+</html>
