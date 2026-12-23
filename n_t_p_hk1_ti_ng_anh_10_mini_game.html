@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập HK1 Tiếng Anh 10 – Global Success (Units 1–5)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            slate: {
+              850: '#151e2e',
+              925: '#0c1220',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Custom scrollbar for dark mode */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+    .glass-card {
+      background: rgba(30, 41, 59, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-[#0f172a] text-[#e2e8f0] font-sans min-h-screen flex flex-col selection:bg-indigo-500/30 selection:text-indigo-200">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#0f172a]/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand / Home button -->
+      <button onclick="navigateTo('home')" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-emerald-400 flex items-center justify-center shadow-lg shadow-indigo-500/20 group-hover:scale-105 transition-transform">
+          <svg class="w-5 h-5 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold tracking-tight text-white leading-tight">English 10 Review</h1>
+          <p class="text-[11px] text-slate-400 hidden sm:block">Global Success • Units 1–5</p>
+        </div>
+      </button>
+
+      <!-- Gamification Stats -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#1e293b] border border-slate-700/80 text-xs sm:text-sm font-semibold">
+          <span class="text-amber-400">🔥</span>
+          <span id="stat-streak" class="text-amber-300">0</span>
+          <span class="text-slate-400 hidden md:inline">Streak</span>
+        </div>
+        <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#1e293b] border border-slate-700/80 text-xs sm:text-sm font-semibold">
+          <span class="text-indigo-400">⭐</span>
+          <span id="stat-score" class="text-indigo-300">0</span>
+          <span class="text-slate-400 hidden md:inline">Điểm</span>
+        </div>
+        <button onclick="openResetModal()" title="Reset tiến độ" class="px-2.5 py-1.5 rounded-xl bg-[#1e293b] hover:bg-slate-800 border border-slate-700/80 text-slate-300 hover:text-rose-400 text-xs font-medium flex items-center gap-1.5 transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+          </svg>
+          <span class="hidden sm:inline">Reset tiến độ</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== VIEW 1: HOME ==================== -->
+    <section id="view-home" class="animate-fade-in space-y-8">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#1e293b] via-[#1e293b] to-indigo-950/70 border border-slate-700/60 p-6 sm:p-10">
+        <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-indigo-500/15 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none"></div>
+        <div class="relative z-10 max-w-2xl space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 text-xs font-semibold">
+            <span>Ôn Tập Học Kì I</span>
+            <span>•</span>
+            <span>Tiếng Anh 10</span>
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
+            Tự luyện đề cương với <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-emerald-400">Mini Game tương tác</span>
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            Thử thách bản thân với <strong class="text-white">75 câu viết lại câu đã trộn ngẫu nhiên</strong> (không lộ dạng bài hay công thức) và <strong class="text-white">39 câu trắc nghiệm</strong> đọc hiểu & điền từ có giải thích chi tiết.
+          </p>
+        </div>
+
+        <!-- Overall Progress Bar -->
+        <div class="relative z-10 mt-8 pt-6 border-t border-slate-700/60 grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-[#0f172a]/70 rounded-2xl p-4 border border-slate-700/60">
+            <div class="flex justify-between text-xs text-slate-400 mb-2">
+              <span>Tiến độ Viết lại câu</span>
+              <span id="home-st-progress-text" class="text-emerald-300 font-semibold">0/75</span>
+            </div>
+            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+              <div id="home-st-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+          <div class="bg-[#0f172a]/70 rounded-2xl p-4 border border-slate-700/60">
+            <div class="flex justify-between text-xs text-slate-400 mb-2">
+              <span>Tiến độ Đọc hiểu & Điền từ</span>
+              <span id="home-rc-progress-text" class="text-indigo-300 font-semibold">0/39</span>
+            </div>
+            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+              <div id="home-rc-progress-bar" class="h-full bg-gradient-to-r from-indigo-400 to-purple-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+          <div class="bg-[#0f172a]/70 rounded-2xl p-4 border border-slate-700/60 flex items-center justify-between">
+            <div>
+              <p class="text-xs text-slate-400">Độ chính xác chung</p>
+              <p id="home-accuracy" class="text-xl font-bold text-emerald-400 mt-0.5">0%</p>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode Selection Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Mode 1 Card -->
+        <div onclick="navigateTo('transform')" class="glass-card rounded-3xl p-6 sm:p-7 cursor-pointer group hover:border-emerald-400/50 transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 group-hover:scale-110 transition-transform">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
+                </svg>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-slate-800 text-emerald-300 text-xs font-semibold">75 câu trộn ngẫu nhiên</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-emerald-300 transition-colors">Chế độ 1: Luyện Viết Lại Câu</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-4">
+              Toàn bộ 75 câu đã được ẩn tên dạng bài và trộn ngẫu nhiên để bạn tự nhận diện cấu trúc ngữ pháp như khi đi thi thật.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-[#0f172a] border border-slate-700/80 text-[11px] text-slate-300">Không lộ dạng bài</span>
+              <span class="px-2.5 py-1 rounded-lg bg-[#0f172a] border border-slate-700/80 text-[11px] text-slate-300">Nút Trộn đề</span>
+              <span class="px-2.5 py-1 rounded-lg bg-[#0f172a] border border-slate-700/80 text-[11px] text-slate-300">Chấm điểm thông minh</span>
+            </div>
+          </div>
+          <div class="mt-6 flex items-center text-emerald-400 font-semibold text-sm">
+            Bắt đầu tự luyện
+            <svg class="w-4 h-4 ml-1.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Mode 2 Card -->
+        <div onclick="navigateTo('quiz')" class="glass-card rounded-3xl p-6 sm:p-7 cursor-pointer group hover:border-indigo-400/50 transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-400 group-hover:scale-110 transition-transform">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+                </svg>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-slate-800 text-indigo-300 text-xs font-semibold">39 câu • 8 bài đọc</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-indigo-300 transition-colors">Chế độ 2: Đọc Hiểu & Điền Từ</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-4">
+              Bao gồm 4 bài Reading Comprehension (20 câu) và 4 đoạn văn Cloze Test (19 câu) bám sát chủ đề Inventions, Volunteering, Environment và Healthy Lifestyles.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-[#0f172a] border border-slate-700/80 text-[11px] text-slate-300">Giao diện 2 cột</span>
+              <span class="px-2.5 py-1 rounded-lg bg-[#0f172a] border border-slate-700/80 text-[11px] text-slate-300">Phản hồi tức thì</span>
+              <span class="px-2.5 py-1 rounded-lg bg-[#0f172a] border border-slate-700/80 text-[11px] text-slate-300">Giải thích chi tiết</span>
+            </div>
+          </div>
+          <div class="mt-6 flex items-center text-indigo-400 font-semibold text-sm">
+            Bắt đầu làm trắc nghiệm
+            <svg class="w-4 h-4 ml-1.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: SENTENCE TRANSFORMATION ==================== -->
+    <section id="view-transform" class="hidden animate-fade-in space-y-5">
+      <!-- Top Bar (No Exercise Filter Bar, No Formula Button) -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <button onclick="navigateTo('home')" class="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors w-fit">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+          </svg>
+          Quay lại trang chủ
+        </button>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="shuffleTransformQuestions()" class="px-3.5 py-2 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/30 text-xs font-semibold text-indigo-300 flex items-center gap-1.5 transition-colors">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 12c0-1.232-.046-2.453-.138-3.662a4.006 4.006 0 00-3.7-3.7 48.678 48.678 0 00-7.324 0 4.006 4.006 0 00-3.7 3.7c-.017.22-.032.441-.046.662M19.5 12l3-3m-3 3l-3-3m-12 3c0 1.232.046 2.453.138 3.662a4.006 4.006 0 003.7 3.7 48.656 48.656 0 007.324 0 4.006 4.006 0 003.7-3.7c.017-.22.032-.441.046-.662M4.5 12l3 3m-3-3l-3 3" />
+            </svg>
+            Trộn đề
+          </button>
+          <button onclick="toggleWrongOnlyMode()" id="btn-st-wrong" class="px-3.5 py-2 rounded-xl bg-[#1e293b] hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-rose-300 transition-colors">
+            Làm lại câu sai (<span id="st-wrong-count">0</span>)
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="space-y-1.5">
+        <div class="flex justify-between text-xs text-slate-400">
+          <span id="st-counter-label">Câu 1 / 75</span>
+          <span id="st-done-label">Đã làm đúng: 0/75</span>
+        </div>
+        <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+          <div id="st-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Active Question Card -->
+      <div id="st-question-card" class="glass-card rounded-3xl p-5 sm:p-8 space-y-6">
+        <!-- Simple Number Badge & Status (No Exercise label or grammar topic!) -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="st-q-badge" class="px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 text-xs font-semibold">
+            Câu 1 / 75
+          </span>
+          <span id="st-q-status" class="text-xs font-semibold"></span>
+        </div>
+
+        <!-- Original Sentence -->
+        <div class="space-y-2">
+          <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Đề bài:</p>
+          <p id="st-q-prompt" class="text-lg sm:text-xl font-semibold text-white leading-relaxed"></p>
+        </div>
+
+        <!-- Starting Cue & Input Area -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center gap-2 text-sm text-emerald-300 font-semibold bg-[#0f172a]/70 border border-slate-700/80 px-4 py-2.5 rounded-xl w-fit">
+            <span class="text-slate-400">Gợi ý mở đầu:</span>
+            <span id="st-q-cue">→ ...</span>
+          </div>
+          <label for="st-input" class="block text-xs uppercase tracking-wider text-slate-400 font-semibold">
+            Nhập câu viết lại hoàn chỉnh:
+          </label>
+          <input
+            type="text"
+            id="st-input"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Nhập câu trả lời của bạn tại đây..."
+            class="w-full px-4 py-3.5 rounded-2xl bg-[#0f172a] border border-slate-700 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/20 text-white text-base outline-none transition-all placeholder:text-slate-500"
+          />
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button onclick="checkTransformAnswer()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 to-emerald-500 hover:from-indigo-400 hover:to-emerald-400 text-slate-950 font-bold text-sm shadow-lg shadow-indigo-500/20 transition-all active:scale-95">
+            Kiểm tra (Enter)
+          </button>
+          <button onclick="showTransformHint()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 font-semibold text-sm border border-slate-700 transition-colors">
+            Gợi ý
+          </button>
+          <button onclick="revealTransformAnswer()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm border border-slate-700 transition-colors">
+            Xem đáp án
+          </button>
+        </div>
+
+        <!-- Feedback Box (Rule/Explanation only appears after checking or revealing) -->
+        <div id="st-feedback" class="hidden rounded-2xl p-4 text-sm space-y-2 border"></div>
+
+        <!-- Navigation Footer -->
+        <div class="pt-4 border-t border-slate-800 flex items-center justify-between gap-3">
+          <button onclick="prevTransform()" id="st-btn-prev" class="px-4 py-2 rounded-xl bg-[#0f172a] hover:bg-slate-800 border border-slate-700 text-slate-300 text-sm font-medium disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
+            ← Câu trước
+          </button>
+          <button onclick="nextTransform()" id="st-btn-next" class="px-4 py-2 rounded-xl bg-[#0f172a] hover:bg-slate-800 border border-slate-700 text-indigo-300 text-sm font-medium disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
+            Câu tiếp →
+          </button>
+        </div>
+      </div>
+
+      <!-- Summary Card -->
+      <div id="st-summary-card" class="hidden glass-card rounded-3xl p-8 text-center space-y-5">
+        <div class="w-16 h-16 mx-auto rounded-full bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-3xl">🎉</div>
+        <h3 class="text-2xl font-bold text-white">Hoàn thành lượt luyện tập!</h3>
+        <p id="st-summary-text" class="text-slate-300"></p>
+        <div class="flex flex-wrap justify-center gap-3">
+          <button onclick="shuffleTransformQuestions()" class="px-5 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-bold text-sm transition-colors">Trộn đề làm lại</button>
+          <button onclick="navigateTo('home')" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm border border-slate-700 transition-colors">Về trang chủ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: READING & CLOZE QUIZ ==================== -->
+    <section id="view-quiz" class="hidden animate-fade-in space-y-5">
+      <!-- Top Bar -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <button onclick="navigateTo('home')" class="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors w-fit">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+          </svg>
+          Quay lại trang chủ
+        </button>
+
+        <!-- Sub-mode switch -->
+        <div class="inline-flex p-1 rounded-xl bg-[#1e293b] border border-slate-700/80">
+          <button onclick="switchQuizType('reading')" id="tab-reading" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-indigo-500 text-white">
+            Reading (4 bài • 20 câu)
+          </button>
+          <button onclick="switchQuizType('cloze')" id="tab-cloze" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white">
+            Cloze Test (4 đoạn • 19 câu)
+          </button>
+        </div>
+      </div>
+
+      <!-- Passage Selector Pills -->
+      <div id="quiz-passage-tabs" class="flex overflow-x-auto pb-1 gap-2">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- 2-Column Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left Column: Sticky Passage -->
+        <div class="lg:col-span-5 lg:sticky lg:top-20 glass-card rounded-3xl p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-700/70 pb-3">
+            <span id="quiz-passage-badge" class="px-2.5 py-1 rounded-lg bg-indigo-500/15 text-indigo-300 text-xs font-semibold">Passage 1</span>
+            <span id="quiz-passage-score" class="text-xs font-semibold text-emerald-400">0/5 đúng</span>
+          </div>
+          <h3 id="quiz-passage-title" class="text-lg font-bold text-white leading-snug"></h3>
+          <div id="quiz-passage-body" class="text-sm sm:text-[15px] text-slate-200 leading-relaxed space-y-3 max-h-[60vh] overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- Right Column: Questions -->
+        <div class="lg:col-span-7 space-y-4">
+          <div id="quiz-questions-container" class="space-y-4">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Passage Action Footer -->
+          <div class="glass-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <button onclick="retryCurrentPassage()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition-colors">
+              Làm lại bài này
+            </button>
+            <div class="flex items-center gap-2">
+              <button onclick="prevPassage()" id="quiz-btn-prev" class="px-3.5 py-2 rounded-xl bg-[#0f172a] hover:bg-slate-800 border border-slate-700 text-slate-300 text-xs font-semibold disabled:opacity-40 transition-colors">
+                ← Bài trước
+              </button>
+              <button onclick="nextPassage()" id="quiz-btn-next" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold disabled:opacity-40 transition-colors">
+                Bài tiếp →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Custom Reset Confirmation Modal (No alert/confirm!) -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+    <div class="glass-card rounded-3xl max-w-sm w-full p-6 space-y-4 border border-slate-700">
+      <h3 class="text-lg font-bold text-white">Đặt lại toàn bộ tiến độ?</h3>
+      <p class="text-sm text-slate-300">Điểm số, chuỗi streak và tất cả câu trả lời đã lưu sẽ được xóa sạch để bạn ôn tập lại từ đầu.</p>
+      <div class="flex justify-end gap-2.5 pt-2">
+        <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium">Hủy</button>
+        <button onclick="confirmResetProgress()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-semibold">Xóa & Làm lại</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DATA: 75 SENTENCE TRANSFORMATION QUESTIONS (NO EXERCISE LABELS SHOWN)
+    // =========================================================================
+    const TRANSFORM_DATA = [
+      // Past Simple & Past Continuous (WHEN / WHILE)
+      { id: "e1_1", prompt: "Mai was watering the plants. Her brother came home. (WHEN)", starter: "Mai", answers: ["Mai was watering the plants when her brother came home"], hint: "Mai was watering ... when her brother came home.", exp: "Dùng 'when' trước mệnh đề quá khứ đơn (came home)." },
+      { id: "e1_2", prompt: "The students were picking up litter in the park. It began to rain. (WHILE)", starter: "While", answers: ["While the students were picking up litter in the park, it began to rain", "While the students were picking up litter in the park it began to rain"], hint: "While the students were picking up ... , it began to rain.", exp: "Dùng 'while' trước mệnh đề quá khứ tiếp diễn (were picking up)." },
+      { id: "e1_3", prompt: "I was downloading a new application. The Internet connection failed. (WHEN)", starter: "I", answers: ["I was downloading a new application when the Internet connection failed"], hint: "I was downloading ... when the Internet connection failed.", exp: "Dùng 'when' nối hành động đang diễn ra và hành động cắt ngang." },
+      { id: "e1_4", prompt: "The volunteers were serving lunch. A group of visitors arrived. (WHILE)", starter: "While", answers: ["While the volunteers were serving lunch, a group of visitors arrived", "While the volunteers were serving lunch a group of visitors arrived"], hint: "While the volunteers were serving lunch, ...", exp: "Mệnh đề sau 'while' chia ở quá khứ tiếp diễn." },
+      { id: "e1_5", prompt: "Nam was repairing his bicycle. He received a phone call. (WHEN)", starter: "Nam", answers: ["Nam was repairing his bicycle when he received a phone call"], hint: "Nam was repairing his bicycle when ...", exp: "Dùng 'when' trước mệnh đề 'he received a phone call'." },
+      { id: "e1_6", prompt: "My parents were discussing the household budget. I entered the room. (WHILE)", starter: "While", answers: ["While my parents were discussing the household budget, I entered the room", "While my parents were discussing the household budget I entered the room"], hint: "While my parents were discussing ..., I entered the room.", exp: "'While' đứng đầu câu, giữa hai mệnh đề có dấu phẩy." },
+      { id: "e1_7", prompt: "The singer was performing on stage. The microphone stopped working. (WHEN)", starter: "The singer", answers: ["The singer was performing on stage when the microphone stopped working"], hint: "The singer was performing on stage when ...", exp: "Dùng 'when' trước sự cố 'the microphone stopped working'." },
+      { id: "e1_8", prompt: "We were planting trees near the school gate. Our teacher took a photo. (WHILE)", starter: "While", answers: ["While we were planting trees near the school gate, our teacher took a photo", "While we were planting trees near the school gate our teacher took a photo"], hint: "While we were planting trees ..., our teacher took a photo.", exp: "'While' đi với quá khứ tiếp diễn (were planting)." },
+      { id: "e1_9", prompt: "Lan was preparing a presentation about inventions. Her laptop suddenly shut down. (WHEN)", starter: "Lan", answers: ["Lan was preparing a presentation about inventions when her laptop suddenly shut down"], hint: "Lan was preparing ... when her laptop suddenly shut down.", exp: "Dùng 'when' trước hành động đột ngột (shut down)." },
+      { id: "e1_10", prompt: "The children were playing in the garden. Their mother called them. (WHILE)", starter: "While", answers: ["While the children were playing in the garden, their mother called them", "While the children were playing in the garden their mother called them"], hint: "While the children were playing ..., their mother called them.", exp: "'While' + S + was/were + V-ing." },
+      { id: "e1_11", prompt: "I was walking to the community centre. I met an old friend. (WHEN)", starter: "I", answers: ["I was walking to the community centre when I met an old friend"], hint: "I was walking to the community centre when ...", exp: "Dùng 'when' trước hành động ngắn (met an old friend)." },
+      { id: "e1_12", prompt: "My sister was practising the piano. Someone knocked on the door. (WHILE)", starter: "While", answers: ["While my sister was practising the piano, someone knocked on the door", "While my sister was practising the piano someone knocked on the door"], hint: "While my sister was practising the piano, ...", exp: "'While' đứng trước hành động kéo dài (was practising)." },
+      { id: "e1_13", prompt: "The engineers were testing a new robot. An alarm went off. (WHEN)", starter: "The engineers", answers: ["The engineers were testing a new robot when an alarm went off"], hint: "The engineers were testing ... when an alarm went off.", exp: "Dùng 'when' trước 'an alarm went off'." },
+      { id: "e1_14", prompt: "The club members were sorting donated clothes. The electricity went out. (WHILE)", starter: "While", answers: ["While the club members were sorting donated clothes, the electricity went out", "While the club members were sorting donated clothes the electricity went out"], hint: "While the club members were sorting ..., the electricity went out.", exp: "'While' + quá khứ tiếp diễn (were sorting)." },
+      { id: "e1_15", prompt: "My father was washing the dishes. He heard a strange noise outside. (WHEN)", starter: "My father", answers: ["My father was washing the dishes when he heard a strange noise outside"], hint: "My father was washing the dishes when ...", exp: "Dùng 'when' trước mệnh đề quá khứ đơn (he heard...)." },
+
+      // Past Simple -> Present Perfect
+      { id: "e2_1", prompt: "My sister started working at a music centre two years ago.", starter: "My sister has", answers: ["My sister has worked at a music centre for two years", "My sister has been working at a music centre for two years"], hint: "worked ... for two years", exp: "two years ago → for two years (khoảng thời gian)." },
+      { id: "e2_2", prompt: "We began using reusable shopping bags in 2023.", starter: "We have", answers: ["We have used reusable shopping bags since 2023", "We have been using reusable shopping bags since 2023"], hint: "used ... since 2023", exp: "in 2023 → since 2023 (mốc thời gian)." },
+      { id: "e2_3", prompt: "Nam started playing the guitar five years ago.", starter: "Nam has", answers: ["Nam has played the guitar for five years", "Nam has been playing the guitar for five years"], hint: "played the guitar for ...", exp: "five years ago → for five years." },
+      { id: "e2_4", prompt: "The volunteers began helping elderly people in January.", starter: "The volunteers have", answers: ["The volunteers have helped elderly people since January", "The volunteers have been helping elderly people since January"], hint: "helped elderly people since ...", exp: "in January → since January." },
+      { id: "e2_5", prompt: "I started living in this neighbourhood six months ago.", starter: "I have", answers: ["I have lived in this neighbourhood for six months", "I have been living in this neighbourhood for six months"], hint: "lived in this neighbourhood for ...", exp: "six months ago → for six months." },
+      { id: "e2_6", prompt: "Lan began studying English when she was six.", starter: "Lan has", answers: ["Lan has studied English since she was six", "Lan has been studying English since she was six"], hint: "studied English since she was six", exp: "when + S + V2 → since + S + V2." },
+      { id: "e2_7", prompt: "Our school started running a recycling programme in 2022.", starter: "Our school has", answers: ["Our school has run a recycling programme since 2022", "Our school has been running a recycling programme since 2022"], hint: "run a recycling programme since 2022", exp: "V3 của 'run' là 'run'; in 2022 → since 2022." },
+      { id: "e2_8", prompt: "My brother began using this smartphone three months ago.", starter: "My brother has", answers: ["My brother has used this smartphone for three months", "My brother has been using this smartphone for three months"], hint: "used this smartphone for ...", exp: "three months ago → for three months." },
+      { id: "e2_9", prompt: "They started collecting used books at the beginning of the school year.", starter: "They have", answers: ["They have collected used books since the beginning of the school year", "They have been collecting used books since the beginning of the school year"], hint: "collected used books since ...", exp: "at the beginning of... → since the beginning of..." },
+      { id: "e2_10", prompt: "My parents began growing vegetables in their garden four years ago.", starter: "My parents have", answers: ["My parents have grown vegetables in their garden for four years", "My parents have been growing vegetables in their garden for four years"], hint: "grown vegetables ... for four years", exp: "V3 của 'grow' là 'grown'." },
+      { id: "e2_11", prompt: "Hoa started taking care of her younger brother in September.", starter: "Hoa has", answers: ["Hoa has taken care of her younger brother since September", "Hoa has been taking care of her younger brother since September"], hint: "taken care of ... since September", exp: "V3 của 'take' là 'taken'." },
+      { id: "e2_12", prompt: "The organisation began providing free meals in 2020.", starter: "The organisation has", answers: ["The organisation has provided free meals since 2020", "The organisation has been providing free meals since 2020"], hint: "provided free meals since 2020", exp: "in 2020 → since 2020." },
+      { id: "e2_13", prompt: "I started saving money for a new laptop eight months ago.", starter: "I have", answers: ["I have saved money for a new laptop for eight months", "I have been saving money for a new laptop for eight months"], hint: "saved money ... for eight months", exp: "eight months ago → for eight months." },
+      { id: "e2_14", prompt: "The students began attending weekly music lessons last summer.", starter: "The students have", answers: ["The students have attended weekly music lessons since last summer", "The students have been attending weekly music lessons since last summer"], hint: "attended ... since last summer", exp: "last summer là mốc thời gian → since last summer." },
+      { id: "e2_15", prompt: "Mr Brown started teaching children in this village ten years ago.", starter: "Mr Brown has", answers: ["Mr Brown has taught children in this village for ten years", "Mr Brown has been teaching children in this village for ten years"], hint: "taught children ... for ten years", exp: "V3 của 'teach' là 'taught'." },
+
+      // Present Perfect -> Past Simple
+      { id: "e3_1", prompt: "I haven't attended a live concert for two years.", starter: "I last", answers: ["I last attended a live concert two years ago"], hint: "attended ... two years ago", exp: "S + haven't + V3 + for + time → S + last + V2 + time + ago." },
+      { id: "e3_2", prompt: "Lan hasn't visited her grandparents since August.", starter: "The last time", answers: ["The last time Lan visited her grandparents was in August"], hint: "Lan visited ... was in August", exp: "The last time + S + V2 + was + in + tháng." },
+      { id: "e3_3", prompt: "We haven't taken part in a clean-up campaign for three months.", starter: "We last", answers: ["We last took part in a clean-up campaign three months ago"], hint: "took part in ... three months ago", exp: "V2 của 'take' là 'took'." },
+      { id: "e3_4", prompt: "Nam hasn't played the piano since last Christmas.", starter: "The last time", answers: ["The last time Nam played the piano was last Christmas"], hint: "Nam played the piano was last Christmas", exp: "The last time + S + V2 + was + last Christmas." },
+      { id: "e3_5", prompt: "My parents haven't bought a new household appliance for five years.", starter: "My parents last", answers: ["My parents last bought a new household appliance five years ago"], hint: "bought ... five years ago", exp: "V2 của 'buy' là 'bought'." },
+      { id: "e3_6", prompt: "The students haven't visited the science museum since March.", starter: "The last time", answers: ["The last time the students visited the science museum was in March"], hint: "the students visited ... was in March", exp: "Trước tháng 'March' dùng giới từ 'in'." },
+      { id: "e3_7", prompt: "Mai hasn't sung in public for six months.", starter: "Mai last", answers: ["Mai last sang in public six months ago"], hint: "sang in public six months ago", exp: "V2 của 'sing' là 'sang'." },
+      { id: "e3_8", prompt: "Our school hasn't organised a charity fair since 2024.", starter: "The last time", answers: ["The last time our school organised a charity fair was in 2024"], hint: "our school organised ... was in 2024", exp: "Trước năm '2024' dùng giới từ 'in'." },
+      { id: "e3_9", prompt: "They haven't met the members of the volunteer club for four weeks.", starter: "They last", answers: ["They last met the members of the volunteer club four weeks ago"], hint: "met ... four weeks ago", exp: "V2 của 'meet' là 'met'." },
+      { id: "e3_10", prompt: "My brother hasn't used his old tablet since June.", starter: "The last time", answers: ["The last time my brother used his old tablet was in June"], hint: "my brother used ... was in June", exp: "The last time + S + V2 + was + in June." },
+      { id: "e3_11", prompt: "I haven't written a letter to my pen friend for seven months.", starter: "I last", answers: ["I last wrote a letter to my pen friend seven months ago"], hint: "wrote a letter ... seven months ago", exp: "V2 của 'write' là 'wrote'." },
+      { id: "e3_12", prompt: "Hoa hasn't been to the community centre since last Friday.", starter: "The last time", answers: ["The last time Hoa went to the community centre was last Friday", "The last time Hoa was at the community centre was last Friday"], hint: "Hoa went to ... was last Friday", exp: "hasn't been to → went to." },
+      { id: "e3_13", prompt: "The volunteers haven't brought food to this village for a month.", starter: "The volunteers last", answers: ["The volunteers last brought food to this village a month ago"], hint: "brought food ... a month ago", exp: "V2 của 'bring' là 'brought'." },
+      { id: "e3_14", prompt: "We haven't seen that talented singer since last summer.", starter: "The last time", answers: ["The last time we saw that talented singer was last summer"], hint: "we saw ... was last summer", exp: "V2 của 'see' là 'saw'." },
+      { id: "e3_15", prompt: "My father hasn't repaired our washing machine for three years.", starter: "My father last", answers: ["My father last repaired our washing machine three years ago"], hint: "repaired ... three years ago", exp: "Dùng quá khứ đơn 'repaired' + three years ago." },
+
+      // To-infinitives
+      { id: "e4_1", prompt: "Mai would like to join the school's music club.", starter: "Mai wants", answers: ["Mai wants to join the school's music club"], hint: "to join the school's music club", exp: "would like to V = want(s) to V." },
+      { id: "e4_2", prompt: "The volunteers would like to raise money for poor children.", starter: "The volunteers want", answers: ["The volunteers want to raise money for poor children"], hint: "to raise money for poor children", exp: "would like to V = want(s) to V." },
+      { id: "e4_3", prompt: "My brother would like to invent a device that saves energy.", starter: "My brother wants", answers: ["My brother wants to invent a device that saves energy"], hint: "to invent a device ...", exp: "would like to V = want(s) to V." },
+      { id: "e4_4", prompt: "We made a decision to reduce the amount of plastic waste at home.", starter: "We decided", answers: ["We decided to reduce the amount of plastic waste at home"], hint: "to reduce the amount of plastic waste at home", exp: "make a decision to V = decide to V." },
+      { id: "e4_5", prompt: "Lan made a decision to enter the singing competition.", starter: "Lan decided", answers: ["Lan decided to enter the singing competition"], hint: "to enter the singing competition", exp: "made a decision → decided." },
+      { id: "e4_6", prompt: "The students made a decision to donate their old textbooks.", starter: "The students decided", answers: ["The students decided to donate their old textbooks"], hint: "to donate their old textbooks", exp: "made a decision → decided." },
+      { id: "e4_7", prompt: "The new software lets users edit videos easily.", starter: "The new software allows", answers: ["The new software allows users to edit videos easily"], hint: "users to edit videos easily", exp: "let + O + V = allow + O + to V." },
+      { id: "e4_8", prompt: "My parents let me attend the concert with my friends.", starter: "My parents allow", answers: ["My parents allow me to attend the concert with my friends"], hint: "me to attend the concert with my friends", exp: "allow + O + to V." },
+      { id: "e4_9", prompt: "The school lets students use the computer room after class.", starter: "The school allows", answers: ["The school allows students to use the computer room after class"], hint: "students to use the computer room after class", exp: "allow + O + to V." },
+      { id: "e4_10", prompt: "Nam was excited when he met his favourite singer.", starter: "Nam was excited", answers: ["Nam was excited to meet his favourite singer"], hint: "to meet his favourite singer", exp: "be + adj + when S + V → be + adj + to V." },
+      { id: "e4_11", prompt: "I was surprised when I received a message from the organiser.", starter: "I was surprised", answers: ["I was surprised to receive a message from the organiser"], hint: "to receive a message from the organiser", exp: "be + adj + to V." },
+      { id: "e4_12", prompt: "The children were happy when they received new school supplies.", starter: "The children were happy", answers: ["The children were happy to receive new school supplies"], hint: "to receive new school supplies", exp: "be + adj + to V." },
+      { id: "e4_13", prompt: "It is necessary to save electricity at home.", starter: "To", answers: ["To save electricity at home is necessary"], hint: "To save electricity at home is necessary", exp: "It is adj to V → To V is adj." },
+      { id: "e4_14", prompt: "It is difficult to design an environmentally friendly product.", starter: "To", answers: ["To design an environmentally friendly product is difficult"], hint: "To design ... is difficult", exp: "Đưa cụm To-infinitive lên làm chủ ngữ." },
+      { id: "e4_15", prompt: "It is useful to learn how to operate modern devices.", starter: "To", answers: ["To learn how to operate modern devices is useful"], hint: "To learn ... is useful", exp: "To V + be + adj." },
+
+      // Gerunds
+      { id: "e5_1", prompt: "My mother takes pleasure in growing flowers in her free time.", starter: "My mother enjoys", answers: ["My mother enjoys growing flowers in her free time"], hint: "growing flowers in her free time", exp: "take pleasure in + V-ing = enjoy + V-ing." },
+      { id: "e5_2", prompt: "The children find it enjoyable to sing traditional songs.", starter: "The children enjoy", answers: ["The children enjoy singing traditional songs"], hint: "singing traditional songs", exp: "enjoy + V-ing." },
+      { id: "e5_3", prompt: "Nam likes creating educational videos very much.", starter: "Nam really enjoys", answers: ["Nam really enjoys creating educational videos"], hint: "creating educational videos", exp: "like... very much = really enjoy + V-ing." },
+      { id: "e5_4", prompt: "Students should try not to waste paper at school.", starter: "Students should avoid", answers: ["Students should avoid wasting paper at school"], hint: "wasting paper at school", exp: "try not to V = avoid + V-ing." },
+      { id: "e5_5", prompt: "People should try not to throw rubbish into rivers.", starter: "People should avoid", answers: ["People should avoid throwing rubbish into rivers"], hint: "throwing rubbish into rivers", exp: "avoid + V-ing." },
+      { id: "e5_6", prompt: "We should try not to share personal information online.", starter: "We should avoid", answers: ["We should avoid sharing personal information online"], hint: "sharing personal information online", exp: "avoid + V-ing." },
+      { id: "e5_7", prompt: "My sister completed the preparation of dinner at six o'clock.", starter: "My sister finished", answers: ["My sister finished preparing dinner at six o'clock"], hint: "preparing dinner at six o'clock", exp: "complete the preparation of = finish preparing." },
+      { id: "e5_8", prompt: "The volunteers completed the collection of used clothes yesterday.", starter: "The volunteers finished", answers: ["The volunteers finished collecting used clothes yesterday"], hint: "collecting used clothes yesterday", exp: "complete the collection of = finish collecting." },
+      { id: "e5_9", prompt: "Nam completed the design of his new invention last night.", starter: "Nam finished", answers: ["Nam finished designing his new invention last night"], hint: "designing his new invention last night", exp: "complete the design of = finish designing." },
+      { id: "e5_10", prompt: "It is beneficial to do household chores regularly.", starter: "Doing", answers: ["Doing household chores regularly is beneficial"], hint: "Doing household chores regularly is beneficial", exp: "Dùng V-ing làm chủ ngữ." },
+      { id: "e5_11", prompt: "It is important to protect the natural environment.", starter: "Protecting", answers: ["Protecting the natural environment is important"], hint: "Protecting the natural environment is important", exp: "V-ing làm chủ ngữ + is + adj." },
+      { id: "e5_12", prompt: "It is useful to learn how to use a computer.", starter: "Learning", answers: ["Learning how to use a computer is useful"], hint: "Learning how to use a computer is useful", exp: "V-ing làm chủ ngữ." },
+      { id: "e5_13", prompt: "It is good for your health to walk to school every day.", starter: "Walking", answers: ["Walking to school every day is good for your health"], hint: "Walking to school every day is good for your health", exp: "V-ing làm chủ ngữ." },
+      { id: "e5_14", prompt: "It is a great way to help the community if you donate old books.", starter: "Donating", answers: ["Donating old books is a great way to help the community"], hint: "Donating old books is a great way to help the community", exp: "V-ing làm chủ ngữ." },
+      { id: "e5_15", prompt: "It is a good way to save energy if you turn off unused lights.", starter: "Turning", answers: ["Turning off unused lights is a good way to save energy"], hint: "Turning off unused lights is a good way to save energy", exp: "V-ing làm chủ ngữ." }
+    ];
+
+    // =========================================================================
+    // 2. DATA: READING COMPREHENSION (4 PASSAGES, 20 QUESTIONS)
+    // =========================================================================
+    const READING_DATA = [
+      {
+        id: "r1",
+        badge: "Passage 1",
+        title: "USEFUL INVENTIONS IN MODERN LIFE",
+        paragraphs: [
+          "Modern inventions have greatly changed the way people live and work. Many devices are designed to make daily tasks easier and faster. For example, the computer allows users to store information, create documents, and communicate with others through emails or online meetings. Thanks to this invention, working and studying have become more <strong>convenient</strong> than ever before.",
+          "Another helpful invention is the microwave oven. It helps people heat food in a short time, which is especially useful for busy families. Instead of spending hours cooking, people can prepare meals quickly and enjoy more free time.",
+          "Besides saving time, inventions also influence education. Students today can access online lessons and digital libraries easily. This encourages them to learn independently and develop problem-solving skills. Clearly, modern inventions not only support daily activities but also play an important role in shaping the future."
+        ],
+        questions: [
+          { id: "r1_q1", q: "Which of the following is NOT MENTIONED in the passage?", options: ["A. Students can access online lessons", "B. Microwave ovens save time", "C. Inventions cause health problems", "D. Computers help people communicate online"], ans: 2, exp: "Bài đọc không đề cập đến việc các phát minh gây ra vấn đề sức khỏe (health problems)." },
+          { id: "r1_q2", q: "What is the main idea of the passage?", options: ["A. How students use the internet", "B. The history of computers", "C. The disadvantages of inventions", "D. The importance of modern inventions in daily life"], ans: 3, exp: "Ý chính của bài nói về tầm quan trọng của các phát minh hiện đại trong đời sống hằng ngày." },
+          { id: "r1_q3", q: "What can be inferred from the passage?", options: ["A. People should stop using modern technology", "B. Only families benefit from inventions", "C. Students no longer need teachers", "D. Modern life would be slower without inventions"], ans: 3, exp: "Các phát minh giúp công việc dễ dàng và nhanh hơn, nên không có chúng cuộc sống sẽ chậm hơn." },
+          { id: "r1_q4", q: "What is one use of a microwave oven mentioned in the passage?", options: ["A. Cooking food for hours", "B. Teaching students online", "C. Heating food quickly", "D. Storing information"], ans: 2, exp: "Đoạn 2: 'It helps people heat food in a short time'." },
+          { id: "r1_q5", q: "The word \"convenient\" in paragraph 1 is closest in meaning to:", options: ["A. comfortable", "B. difficult", "C. expensive", "D. useful"], ans: 3, exp: "Trong ngữ cảnh đề cương, 'convenient' (tiện lợi) gần nghĩa nhất với 'useful' (hữu ích)." }
+        ]
+      },
+      {
+        id: "r2",
+        badge: "Passage 2",
+        title: "VOLUNTEERING FOR A BETTER COMMUNITY",
+        paragraphs: [
+          "Many students today take part in community activities to make society better. They often work as volunteers in local areas. Some help old people by doing housework or talking with them, while others teach children from poor families. <strong>These activities</strong> not only help people in need but also bring valuable experiences to the volunteers.",
+          "By joining volunteer work, students can <strong>develop</strong> important skills such as teamwork and communication. They also become more responsible and caring. For example, when students work together to clean streets or plant trees, they learn how small actions can make a big difference. Because of these benefits, volunteering is becoming more popular among young people, and schools strongly encourage students to join such activities."
+        ],
+        questions: [
+          { id: "r2_q1", q: "Which of the following is NOT TRUE according to the passage?", options: ["A. Students can gain useful skills from volunteer work.", "B. Only adults should take part in community activities.", "C. Volunteering helps people in need.", "D. Schools encourage students to volunteer."], ans: 1, exp: "Bài viết nói học sinh và giới trẻ tích cực tham gia, không phải chỉ người lớn." },
+          { id: "r2_q2", q: "The word \"These activities\" in paragraph 1 refers to:", options: ["A. sports events", "B. family meetings", "C. community and volunteer work", "D. school lessons"], ans: 2, exp: "'These activities' chỉ các hoạt động cộng đồng và tình nguyện vừa nêu ở câu trước." },
+          { id: "r2_q3", q: "The word \"develop\" in paragraph 2 is closest in meaning to:", options: ["A. control", "B. forget", "C. lose", "D. improve"], ans: 3, exp: "'develop' (phát triển) gần nghĩa nhất với 'improve' (cải thiện/nâng cao)." },
+          { id: "r2_q4", q: "What is the main idea of the passage?", options: ["A. Ways to become a volunteer", "B. Different school subjects", "C. The benefits of volunteering for students and society", "D. Problems in the community"], ans: 2, exp: "Cả bài nói về lợi ích của công việc tình nguyện cho cả học sinh lẫn xã hội." },
+          { id: "r2_q5", q: "According to the passage, who do some students help?", options: ["A. Local teachers", "B. Old people and poor children", "C. Their family members", "D. School managers"], ans: 1, exp: "Đoạn 1: 'Some help old people... while others teach children from poor families'." }
+        ]
+      },
+      {
+        id: "r3",
+        badge: "Passage 3",
+        title: "HELPING HANDS IN THE COMMUNITY",
+        paragraphs: [
+          "Community service plays an <strong>important</strong> role in improving people's lives. Many high school students join volunteer clubs to support their local communities. Some students collect old clothes and books for children in remote areas, while others take part in charity events to raise money for the poor. These activities help spread kindness and bring hope to disadvantaged people.",
+          "Moreover, community service helps students grow personally. <strong>They</strong> learn to understand others better and become more confident. When students work with different people, they improve social skills and learn how to solve problems. As a result, taking part in community activities not only benefits society but also helps students prepare for their future."
+        ],
+        questions: [
+          { id: "r3_q1", q: "The word \"They\" in paragraph 2 refers to:", options: ["A. social skills", "B. local communities", "C. different people", "D. students"], ans: 3, exp: "'They' thay thế cho danh từ 'students' ở câu ngay trước đó." },
+          { id: "r3_q2", q: "What is the main idea of the passage?", options: ["A. How to organize charity events", "B. The benefits of community service for students and society", "C. Problems of poor communities", "D. Different volunteer clubs at school"], ans: 1, exp: "Đoạn văn nêu bật lợi ích của phục vụ cộng đồng đối với học sinh và xã hội." },
+          { id: "r3_q3", q: "Which of the following is NOT TRUE according to the passage?", options: ["A. Community service helps disadvantaged people.", "B. Students join volunteer clubs.", "C. Students become more confident through volunteer work.", "D. Community service only benefits society, not students."], ans: 3, exp: "Bài viết khẳng định hoạt động này 'not only benefits society but also helps students'." },
+          { id: "r3_q4", q: "The word \"important\" in paragraph 1 is closest in meaning to:", options: ["A. difficult", "B. weak", "C. necessary", "D. boring"], ans: 2, exp: "'important' (quan trọng) gần nghĩa với 'necessary' (cần thiết)." },
+          { id: "r3_q5", q: "What do some students collect for children in remote areas?", options: ["A. Food and water", "B. Money", "C. School bags", "D. Old clothes and books"], ans: 3, exp: "Đoạn 1: 'collect old clothes and books for children in remote areas'." }
+        ]
+      },
+      {
+        id: "r4",
+        badge: "Passage 4",
+        title: "INVENTIONS THAT CHANGE OUR DAILY LIFE",
+        paragraphs: [
+          "Inventions have played an important role in <strong>improving</strong> people's lives. Many modern inventions help us save time, work more effectively, and communicate easily. One of the most useful inventions is the smartphone. Thanks to this device, people can make calls, send messages, search for information, and even study online anywhere and anytime.",
+          "Another great invention is the washing machine. Before it was invented, people had to wash clothes by hand, which was very tiring and time-consuming. Today, washing machines help families complete housework quickly, giving them more free time to relax or spend with loved ones.",
+          "In addition, modern inventions encourage creativity and innovation. Many young people are inspired to design new products to solve daily problems. Schools now pay more attention to teaching students how inventions are created and how they can be improved in the future. Clearly, inventions not only make life more convenient but also help shape a better society."
+        ],
+        questions: [
+          { id: "r4_q1", q: "Which of the following is NOT MENTIONED in the passage?", options: ["A. The internet was invented before smartphones", "B. Inventions help save time", "C. Washing clothes by hand was tiring", "D. Smartphones help people communicate easily"], ans: 0, exp: "Bài viết không so sánh thời điểm ra đời của internet và điện thoại thông minh." },
+          { id: "r4_q2", q: "The word \"improving\" in paragraph 1 is closest in meaning to:", options: ["A. damaging", "B. controlling", "C. changing", "D. making better"], ans: 3, exp: "'improving' (cải thiện) nghĩa là 'making better' (làm cho tốt hơn)." },
+          { id: "r4_q3", q: "What can people do with a smartphone?", options: ["A. Only make phone calls", "B. Study online and search for information", "C. Wash clothes", "D. Design inventions"], ans: 1, exp: "Đoạn 1 nêu rõ: 'search for information, and even study online anywhere and anytime'." },
+          { id: "r4_q4", q: "What is the main idea of the passage?", options: ["A. The history of modern technology", "B. The disadvantages of inventions", "C. The role of inventions in daily life", "D. How inventions are created"], ans: 2, exp: "Cả bài nói về vai trò của các phát minh trong đời sống hằng ngày." },
+          { id: "r4_q5", q: "What can be inferred from the passage?", options: ["A. Life would be easier without inventions", "B. Inventions only benefit young people", "C. Students are encouraged to be creative through inventions", "D. Old inventions are no longer useful"], ans: 2, exp: "Đoạn 3: 'modern inventions encourage creativity and innovation... Schools now pay more attention to teaching students...'" }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 3. DATA: CLOZE TEST (4 PASSAGES, 19 QUESTIONS)
+    // =========================================================================
+    const CLOZE_DATA = [
+      {
+        id: "c1",
+        badge: "Cloze 1",
+        title: "Local Environment Project",
+        paragraphs: [
+          "Last month, our school launched a project to protect the local environment. Many students decided to take part <strong>(1) _____</strong> the project. They believe that small changes in their daily habits can <strong>(2) _____</strong> a real difference. During the project, teachers organised several workshops to help students understand <strong>(3) _____</strong> problems. Plastic bags are harmful to nature, <strong>(4) _____</strong> students are encouraged to use reusable bags instead. The main aim of the project is to <strong>(5) _____</strong> the amount of plastic waste produced at school."
+        ],
+        questions: [
+          { id: "c1_q1", q: "Question 1:", options: ["A. at", "B. for", "C. in", "D. on"], ans: 2, exp: "Cụm từ cố định: 'take part in' = tham gia vào." },
+          { id: "c1_q2", q: "Question 2:", options: ["A. take", "B. make", "C. do", "D. have"], ans: 1, exp: "Cụm từ: 'make a real difference' = tạo ra sự khác biệt thực sự." },
+          { id: "c1_q3", q: "Question 3:", options: ["A. environmental", "B. environment", "C. environmentally", "D. environmentalist"], ans: 0, exp: "Trước danh từ 'problems' cần tính từ 'environmental'." },
+          { id: "c1_q4", q: "Question 4:", options: ["A. but", "B. or", "C. although", "D. so"], ans: 3, exp: "Chỉ kết quả: túi nhựa có hại, vì vậy (so) học sinh được khuyến khích dùng túi tái sử dụng." },
+          { id: "c1_q5", q: "Question 5:", options: ["A. increase", "B. produce", "C. reduce", "D. divide"], ans: 2, exp: "Mục tiêu của dự án là giảm (reduce) lượng rác thải nhựa." }
+        ]
+      },
+      {
+        id: "c2",
+        badge: "Cloze 2",
+        title: "School Music Show for Teachers' Day",
+        paragraphs: [
+          "Last month, our school organized a music show to celebrate Teachers' Day. The event <strong>(26) _____</strong> an important role in bringing students together and creating a joyful atmosphere. When the show started, many students <strong>(27) _____</strong> excitedly in front of the stage to support their friends. Music helped everyone forget daily stress and express their true <strong>(28) _____</strong>. Several students hoped <strong>(29) _____</strong> in the performance to gain confidence."
+        ],
+        questions: [
+          { id: "c2_q26", q: "Question 26:", options: ["A. gave", "B. played", "C. made", "D. took"], ans: 1, exp: "Cụm từ cố định: 'play an important role in' = đóng vai trò quan trọng." },
+          { id: "c2_q27", q: "Question 27:", options: ["A. have stood", "B. stand", "C. were standing", "D. stands"], ans: 2, exp: "Mệnh đề 'When the show started' (QKĐ) → hành động đang diễn ra chia QKTD (were standing)." },
+          { id: "c2_q28", q: "Question 28:", options: ["A. habit", "B. emotion", "C. benefit", "D. routine"], ans: 1, exp: "Âm nhạc giúp thể hiện cảm xúc (emotion) chân thật." },
+          { id: "c2_q29", q: "Question 29:", options: ["A. to join", "B. joining", "C. joined", "D. join"], ans: 0, exp: "Cấu trúc: 'hope + to V' (hi vọng làm gì)." }
+        ]
+      },
+      {
+        id: "c3",
+        badge: "Cloze 3",
+        title: "Healthy Lifestyles",
+        paragraphs: [
+          "Schools play an important role in helping students <strong>(11) _____</strong> awareness of healthy lifestyles. At the moment, many teenagers <strong>(12) _____</strong> less physical activity because they spend too much time online. This habit can affect their physical and mental <strong>(13) _____</strong>. Teachers expect <strong>(14) _____</strong> positive changes in students' health habits over time. Students should cut down <strong>(15) _____</strong> sugary drinks to stay healthy."
+        ],
+        questions: [
+          { id: "c3_q11", q: "Question 11:", options: ["A. grow", "B. lift", "C. increase", "D. raise"], ans: 3, exp: "Cụm từ cố định: 'raise awareness' = nâng cao nhận thức." },
+          { id: "c3_q12", q: "Question 12:", options: ["A. do", "B. are doing", "C. have done", "D. did"], ans: 1, exp: "Dấu hiệu 'At the moment' → thì hiện tại tiếp diễn (are doing)." },
+          { id: "c3_q13", q: "Question 13:", options: ["A. healthily", "B. health", "C. healthy", "D. unhealthy"], ans: 1, exp: "Sau tính từ 'physical and mental' cần danh từ 'health' (sức khỏe)." },
+          { id: "c3_q14", q: "Question 14:", options: ["A. to see", "B. seeing", "C. saw", "D. see"], ans: 0, exp: "Cấu trúc: 'expect + to V' (kỳ vọng/mong đợi thấy điều gì)." },
+          { id: "c3_q15", q: "Question 15:", options: ["A. for", "B. in", "C. at", "D. on"], ans: 3, exp: "Cụm động từ: 'cut down on' = cắt giảm." }
+        ]
+      },
+      {
+        id: "c4",
+        badge: "Cloze 4",
+        title: "Volunteer Work & Charity Event",
+        paragraphs: [
+          "Many teenagers enjoy <strong>(1) _____</strong> volunteer work in their free time. Last Sunday, a group of students <strong>(2) _____</strong> a charity event to support disadvantaged children. They hoped <strong>(3) _____</strong> enough money to buy books and school supplies for the children. Since the event, the students <strong>(4) _____</strong> more than 200 books from local families. Next week, these books will <strong>(5) _____</strong> to children in remote areas. Through volunteer activities, students can gain valuable experience and develop essential life skills."
+        ],
+        questions: [
+          { id: "c4_q1", q: "Question 1:", options: ["A. do", "B. doing", "C. to do", "D. done"], ans: 1, exp: "Sau 'enjoy' + V-ing → 'doing'." },
+          { id: "c4_q2", q: "Question 2:", options: ["A. organise", "B. have organised", "C. organised", "D. are organising"], ans: 2, exp: "Dấu hiệu 'Last Sunday' → quá khứ đơn (organised)." },
+          { id: "c4_q3", q: "Question 3:", options: ["A. raising", "B. raise", "C. raised", "D. to raise"], ans: 3, exp: "Sau 'hope' + to V → 'to raise'." },
+          { id: "c4_q4", q: "Question 4:", options: ["A. have collected", "B. collected", "C. collect", "D. are collecting"], ans: 0, exp: "Dấu hiệu 'Since the event' → hiện tại hoàn thành (have collected)." },
+          { id: "c4_q5", q: "Question 5:", options: ["A. deliver", "B. be delivered", "C. delivered", "D. be delivering"], ans: 1, exp: "Thể bị động thì tương lai đơn: 'will be + V3/ed' (will be delivered)." }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 4. STATE & LOCAL STORAGE
+    // =========================================================================
+    const STORAGE_KEY = "eng10_gs_hk1_progress_v2";
+
+    let state = {
+      score: 0,
+      streak: 0,
+      totalAttempts: 0,
+      totalCorrect: 0,
+      stOrder: [], // shuffled order of question IDs
+      stProgress: {}, // { [id]: { status: 'correct'|'wrong', userAnswer: string } }
+      quizProgress: {} // { [id]: { selected: number, isCorrect: boolean } }
+    };
+
+    let stWrongOnly = false;
+    let stList = [];
+    let stIndex = 0;
+
+    let quizType = "reading";
+    let quizPassageIndex = 0;
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildStList() {
+      const byId = Object.fromEntries(TRANSFORM_DATA.map(q => [q.id, q]));
+      if (!state.stOrder || state.stOrder.length !== TRANSFORM_DATA.length) {
+        state.stOrder = shuffleArray(TRANSFORM_DATA.map(q => q.id));
+        saveState();
+      }
+      const ordered = state.stOrder.map(id => byId[id]).filter(Boolean);
+      if (stWrongOnly) {
+        const wrongs = ordered.filter(q => state.stProgress[q.id]?.status === "wrong");
+        if (wrongs.length > 0) {
+          stList = wrongs;
+          return;
+        } else {
+          stWrongOnly = false;
+        }
+      }
+      stList = ordered;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
+        }
+      } catch (e) {
+        console.warn("Could not load state:", e);
+      }
+      if (!state.stOrder || state.stOrder.length !== TRANSFORM_DATA.length) {
+        state.stOrder = shuffleArray(TRANSFORM_DATA.map(q => q.id));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn("Could not save state:", e);
+      }
+    }
+
+    // =========================================================================
+    // 5. NAVIGATION & GLOBAL STATS
+    // =========================================================================
+    function navigateTo(view) {
+      document.getElementById("view-home").classList.add("hidden");
+      document.getElementById("view-transform").classList.add("hidden");
+      document.getElementById("view-quiz").classList.add("hidden");
+      document.getElementById(`view-${view}`).classList.remove("hidden");
+      updateHeaderStats();
+      if (view === "home") updateHomeDashboard();
+      if (view === "transform") {
+        buildStList();
+        if (stIndex >= stList.length) stIndex = 0;
+        updateWrongCount();
+        renderTransformQuestion();
+      }
+      if (view === "quiz") {
+        renderQuiz();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateHeaderStats() {
+      document.getElementById("stat-score").textContent = state.score;
+      document.getElementById("stat-streak").textContent = state.streak;
+    }
+
+    function updateHomeDashboard() {
+      const stDone = Object.values(state.stProgress).filter(x => x.status === "correct").length;
+      const rcDone = Object.values(state.quizProgress).filter(x => x.isCorrect).length;
+      document.getElementById("home-st-progress-text").textContent = `${stDone}/75`;
+      document.getElementById("home-st-progress-bar").style.width = `${Math.round((stDone / 75) * 100)}%`;
+
+      document.getElementById("home-rc-progress-text").textContent = `${rcDone}/39`;
+      document.getElementById("home-rc-progress-bar").style.width = `${Math.round((rcDone / 39) * 100)}%`;
+
+      const acc = state.totalAttempts > 0 ? Math.round((state.totalCorrect / state.totalAttempts) * 100) : 0;
+      document.getElementById("home-accuracy").textContent = `${acc}%`;
+    }
+
+    function openResetModal() {
+      document.getElementById("reset-modal").classList.remove("hidden");
+    }
+    function closeResetModal() {
+      document.getElementById("reset-modal").classList.add("hidden");
+    }
+    function confirmResetProgress() {
+      state = {
+        score: 0,
+        streak: 0,
+        totalAttempts: 0,
+        totalCorrect: 0,
+        stOrder: shuffleArray(TRANSFORM_DATA.map(q => q.id)),
+        stProgress: {},
+        quizProgress: {}
+      };
+      stWrongOnly = false;
+      stIndex = 0;
+      saveState();
+      closeResetModal();
+      updateHeaderStats();
+      updateHomeDashboard();
+      if (!document.getElementById("view-transform").classList.contains("hidden")) {
+        buildStList();
+        updateWrongCount();
+        renderTransformQuestion();
+      }
+      if (!document.getElementById("view-quiz").classList.contains("hidden")) {
+        renderQuiz();
+      }
+    }
+
+    // =========================================================================
+    // 6. SMART SENTENCE GRADING
+    // =========================================================================
+    function normalizeSentence(str) {
+      let s = str.toLowerCase().trim();
+      s = s.replace(/[.!?]+$/g, "");
+      s = s.replace(/[’‘]/g, "'");
+      const contractions = [
+        [/\bwasn't\b/g, "was not"],
+        [/\bweren't\b/g, "were not"],
+        [/\bhaven't\b/g, "have not"],
+        [/\bhasn't\b/g, "has not"],
+        [/\bhadn't\b/g, "had not"],
+        [/\bdon't\b/g, "do not"],
+        [/\bdoesn't\b/g, "does not"],
+        [/\bdidn't\b/g, "did not"],
+        [/\bisn't\b/g, "is not"],
+        [/\baren't\b/g, "are not"],
+        [/\bcan't\b/g, "cannot"],
+        [/\bwon't\b/g, "will not"]
+      ];
+      for (const [regex, replacement] of contractions) {
+        s = s.replace(regex, replacement);
+      }
+      s = s.replace(/\s*,\s*/g, ", ").replace(/\s+/g, " ").trim();
+      return s;
+    }
+
+    // =========================================================================
+    // 7. MODE 1: SENTENCE TRANSFORMATION (SHUFFLED, NO EXERCISE LABELS)
+    // =========================================================================
+    function shuffleTransformQuestions() {
+      stWrongOnly = false;
+      state.stOrder = shuffleArray(TRANSFORM_DATA.map(q => q.id));
+      saveState();
+      stIndex = 0;
+      buildStList();
+      updateWrongCount();
+      renderTransformQuestion();
+    }
+
+    function toggleWrongOnlyMode() {
+      const wrongCount = TRANSFORM_DATA.filter(q => state.stProgress[q.id]?.status === "wrong").length;
+      if (!stWrongOnly && wrongCount === 0) return;
+      stWrongOnly = !stWrongOnly;
+      stIndex = 0;
+      buildStList();
+      updateWrongCount();
+      renderTransformQuestion();
+    }
+
+    function updateWrongCount() {
+      const count = TRANSFORM_DATA.filter(q => state.stProgress[q.id]?.status === "wrong").length;
+      document.getElementById("st-wrong-count").textContent = count;
+      const btn = document.getElementById("btn-st-wrong");
+      if (stWrongOnly) {
+        btn.className = "px-3.5 py-2 rounded-xl bg-rose-500/20 border border-rose-500/50 text-xs font-semibold text-rose-200 transition-colors";
+      } else {
+        btn.className = "px-3.5 py-2 rounded-xl bg-[#1e293b] hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-rose-300 transition-colors";
+      }
+    }
+
+    function renderTransformQuestion() {
+      document.getElementById("st-question-card").classList.remove("hidden");
+      document.getElementById("st-summary-card").classList.add("hidden");
+
+      const item = stList[stIndex];
+      if (!item) return;
+
+      const correctCount = stList.filter(q => state.stProgress[q.id]?.status === "correct").length;
+      const labelPrefix = stWrongOnly ? "Ôn câu sai • " : "";
+      document.getElementById("st-counter-label").textContent = `${labelPrefix}Câu ${stIndex + 1} / ${stList.length}`;
+      document.getElementById("st-done-label").textContent = `Đã làm đúng: ${correctCount}/${stList.length}`;
+      document.getElementById("st-progress-bar").style.width = `${Math.round(((stIndex + 1) / stList.length) * 100)}%`;
+
+      document.getElementById("st-q-badge").textContent = `${labelPrefix}Câu ${stIndex + 1} / ${stList.length}`;
+      document.getElementById("st-q-prompt").textContent = item.prompt;
+      document.getElementById("st-q-cue").textContent = `→ ${item.starter} ...`;
+
+      const prog = state.stProgress[item.id];
+      const statusEl = document.getElementById("st-q-status");
+      const inputEl = document.getElementById("st-input");
+      const fbEl = document.getElementById("st-feedback");
+
+      if (prog?.status === "correct") {
+        statusEl.textContent = "✓ Đã trả lời đúng";
+        statusEl.className = "text-xs font-semibold text-emerald-400";
+        inputEl.value = prog.userAnswer || item.answers[0];
+        fbEl.className = "rounded-2xl p-4 text-sm space-y-1.5 border bg-emerald-500/10 border-emerald-500/30 text-emerald-200";
+        fbEl.innerHTML = `<p class="font-bold text-emerald-300">Chính xác! 🎉</p>
+                          <p><span class="text-slate-300">Đáp án mẫu:</span> ${item.answers[0]}.</p>
+                          <p class="text-xs text-slate-300">${item.exp}</p>`;
+        fbEl.classList.remove("hidden");
+      } else if (prog?.status === "wrong") {
+        statusEl.textContent = "✗ Chưa đúng";
+        statusEl.className = "text-xs font-semibold text-rose-400";
+        inputEl.value = prog.userAnswer || item.starter + " ";
+        fbEl.className = "rounded-2xl p-4 text-sm space-y-1.5 border bg-rose-500/10 border-rose-500/30 text-rose-200";
+        fbEl.innerHTML = `<p class="font-bold text-rose-300">Chưa chính xác, bạn thử lại nhé!</p>
+                          <p><span class="text-slate-300">Đáp án mẫu:</span> ${item.answers[0]}.</p>
+                          <p class="text-xs text-slate-300">${item.exp}</p>`;
+        fbEl.classList.remove("hidden");
+      } else {
+        statusEl.textContent = "";
+        inputEl.value = item.starter + " ";
+        fbEl.classList.add("hidden");
+      }
+
+      document.getElementById("st-btn-prev").disabled = stIndex === 0;
+      document.getElementById("st-btn-next").textContent = stIndex === stList.length - 1 ? "Hoàn thành →" : "Câu tiếp →";
+    }
+
+    function checkTransformAnswer() {
+      const item = stList[stIndex];
+      const inputVal = document.getElementById("st-input").value;
+      const normUser = normalizeSentence(inputVal);
+      const isMatch = item.answers.some(ans => normalizeSentence(ans) === normUser);
+
+      const prevStatus = state.stProgress[item.id]?.status;
+      state.totalAttempts++;
+
+      const fbEl = document.getElementById("st-feedback");
+      if (isMatch) {
+        if (prevStatus !== "correct") {
+          state.score += 10;
+          state.streak += 1;
+          state.totalCorrect += 1;
+        }
+        state.stProgress[item.id] = { status: "correct", userAnswer: inputVal.trim() };
+        fbEl.className = "rounded-2xl p-4 text-sm space-y-1.5 border bg-emerald-500/10 border-emerald-500/30 text-emerald-200";
+        fbEl.innerHTML = `<p class="font-bold text-emerald-300">Chính xác! +10 điểm 🎉</p>
+                          <p><span class="text-slate-300">Đáp án mẫu:</span> ${item.answers[0]}.</p>
+                          <p class="text-xs text-slate-300">${item.exp}</p>`;
+        document.getElementById("st-q-status").textContent = "✓ Đã trả lời đúng";
+        document.getElementById("st-q-status").className = "text-xs font-semibold text-emerald-400";
+      } else {
+        state.streak = 0;
+        state.stProgress[item.id] = { status: "wrong", userAnswer: inputVal.trim() };
+        fbEl.className = "rounded-2xl p-4 text-sm space-y-1.5 border bg-rose-500/10 border-rose-500/30 text-rose-200";
+        fbEl.innerHTML = `<p class="font-bold text-rose-300">Chưa đúng! Hãy kiểm tra lại ngữ pháp nhé.</p>
+                          <p><span class="text-slate-300">Đáp án mẫu:</span> ${item.answers[0]}.</p>
+                          <p class="text-xs text-slate-300">${item.exp}</p>`;
+        document.getElementById("st-q-status").textContent = "✗ Chưa đúng";
+        document.getElementById("st-q-status").className = "text-xs font-semibold text-rose-400";
+      }
+
+      fbEl.classList.remove("hidden");
+      updateHeaderStats();
+      updateWrongCount();
+      saveState();
+
+      const correctCount = stList.filter(q => state.stProgress[q.id]?.status === "correct").length;
+      document.getElementById("st-done-label").textContent = `Đã làm đúng: ${correctCount}/${stList.length}`;
+    }
+
+    function showTransformHint() {
+      const item = stList[stIndex];
+      const fbEl = document.getElementById("st-feedback");
+      fbEl.className = "rounded-2xl p-4 text-sm space-y-1 border bg-amber-500/10 border-amber-500/30 text-amber-200";
+      fbEl.innerHTML = `<p class="font-bold text-amber-300">💡 Gợi ý:</p><p>${item.hint}</p>`;
+      fbEl.classList.remove("hidden");
+    }
+
+    function revealTransformAnswer() {
+      const item = stList[stIndex];
+      const fbEl = document.getElementById("st-feedback");
+      fbEl.className = "rounded-2xl p-4 text-sm space-y-1.5 border bg-slate-800/90 border-slate-600 text-slate-200";
+      fbEl.innerHTML = `<p class="font-bold text-indigo-300">Đáp án mẫu:</p>
+                        <p class="text-white font-medium">${item.answers[0]}.</p>
+                        <p class="text-xs text-slate-300">${item.exp}</p>`;
+      fbEl.classList.remove("hidden");
+    }
+
+    function prevTransform() {
+      if (stIndex > 0) {
+        stIndex--;
+        renderTransformQuestion();
+      }
+    }
+
+    function nextTransform() {
+      if (stIndex < stList.length - 1) {
+        stIndex++;
+        renderTransformQuestion();
+      } else {
+        const correctCount = stList.filter(q => state.stProgress[q.id]?.status === "correct").length;
+        document.getElementById("st-question-card").classList.add("hidden");
+        document.getElementById("st-summary-card").classList.remove("hidden");
+        document.getElementById("st-summary-text").textContent = `Bạn đã trả lời đúng ${correctCount} / ${stList.length} câu trong lượt này.`;
+      }
+    }
+
+    document.getElementById("st-input").addEventListener("keydown", function(e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        checkTransformAnswer();
+      }
+    });
+
+    // =========================================================================
+    // 8. MODE 2: READING & CLOZE QUIZ LOGIC
+    // =========================================================================
+    function getQuizList() {
+      return quizType === "reading" ? READING_DATA : CLOZE_DATA;
+    }
+
+    function switchQuizType(type) {
+      quizType = type;
+      quizPassageIndex = 0;
+      document.getElementById("tab-reading").className = type === "reading"
+        ? "px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-indigo-500 text-white"
+        : "px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white";
+      document.getElementById("tab-cloze").className = type === "cloze"
+        ? "px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-indigo-500 text-white"
+        : "px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white";
+      renderQuiz();
+    }
+
+    function selectPassage(idx) {
+      quizPassageIndex = idx;
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const list = getQuizList();
+      const passage = list[quizPassageIndex];
+
+      const tabsEl = document.getElementById("quiz-passage-tabs");
+      tabsEl.innerHTML = list.map((p, idx) => {
+        const done = p.questions.filter(q => state.quizProgress[q.id]?.isCorrect).length;
+        const active = idx === quizPassageIndex;
+        return `<button onclick="selectPassage(${idx})" class="whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all ${
+          active
+            ? "bg-indigo-500 text-white border-indigo-400 shadow-lg shadow-indigo-500/20"
+            : "bg-[#1e293b] text-slate-300 border-slate-700/80 hover:bg-slate-800"
+        }">${p.badge}: ${p.title.slice(0, 22)}${p.title.length > 22 ? "..." : ""} (${done}/${p.questions.length})</button>`;
+      }).join("");
+
+      const correctInPassage = passage.questions.filter(q => state.quizProgress[q.id]?.isCorrect).length;
+      document.getElementById("quiz-passage-badge").textContent = passage.badge;
+      document.getElementById("quiz-passage-score").textContent = `${correctInPassage}/${passage.questions.length} đúng`;
+      document.getElementById("quiz-passage-title").textContent = passage.title;
+      document.getElementById("quiz-passage-body").innerHTML = passage.paragraphs.map(p => `<p>${p}</p>`).join("");
+
+      const qContainer = document.getElementById("quiz-questions-container");
+      qContainer.innerHTML = passage.questions.map((item, qi) => {
+        const saved = state.quizProgress[item.id];
+        const optionsHtml = item.options.map((opt, oi) => {
+          let cls = "bg-[#0f172a] hover:bg-slate-800 border-slate-700/80 text-slate-200";
+          if (saved !== undefined) {
+            if (oi === item.ans) {
+              cls = "bg-emerald-500/15 border-emerald-500/60 text-emerald-200 font-semibold";
+            } else if (oi === saved.selected && !saved.isCorrect) {
+              cls = "bg-rose-500/15 border-rose-500/60 text-rose-200";
+            } else {
+              cls = "bg-[#0f172a]/50 border-slate-800 text-slate-500";
+            }
+          }
+          return `<button onclick="answerQuiz('${item.id}', ${oi})" class="w-full text-left px-4 py-3 rounded-xl border text-sm transition-all ${cls}">
+                    ${opt}
+                  </button>`;
+        }).join("");
+
+        const expHtml = saved !== undefined
+          ? `<div class="mt-3 p-3 rounded-xl text-xs leading-relaxed border ${
+              saved.isCorrect
+                ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-200"
+                : "bg-rose-500/10 border-rose-500/30 text-rose-200"
+            }">
+              <span class="font-bold">${saved.isCorrect ? "✓ Chính xác!" : "✗ Chưa đúng."}</span> ${item.exp}
+             </div>`
+          : "";
+
+        return `<div class="glass-card rounded-2xl p-5 space-y-3">
+                  <p class="text-sm sm:text-base font-semibold text-white">
+                    <span class="text-indigo-400 mr-1">${quizType === 'reading' ? 'Q' + (qi + 1) + '.' : ''}</span>${item.q}
+                  </p>
+                  <div class="grid grid-cols-1 gap-2">${optionsHtml}</div>
+                  ${expHtml}
+                </div>`;
+      }).join("");
+
+      document.getElementById("quiz-btn-prev").disabled = quizPassageIndex === 0;
+      document.getElementById("quiz-btn-next").disabled = quizPassageIndex === list.length - 1;
+    }
+
+    function answerQuiz(qId, selectedIndex) {
+      const list = getQuizList();
+      const passage = list[quizPassageIndex];
+      const question = passage.questions.find(q => q.id === qId);
+      if (!question) return;
+
+      const prev = state.quizProgress[qId];
+      const isCorrect = selectedIndex === question.ans;
+
+      state.totalAttempts++;
+      if (isCorrect) {
+        if (!prev?.isCorrect) {
+          state.score += 10;
+          state.streak += 1;
+          state.totalCorrect += 1;
+        }
+      } else {
+        state.streak = 0;
+      }
+
+      state.quizProgress[qId] = { selected: selectedIndex, isCorrect };
+      saveState();
+      updateHeaderStats();
+      renderQuiz();
+    }
+
+    function retryCurrentPassage() {
+      const passage = getQuizList()[quizPassageIndex];
+      passage.questions.forEach(q => delete state.quizProgress[q.id]);
+      saveState();
+      renderQuiz();
+    }
+
+    function prevPassage() {
+      if (quizPassageIndex > 0) {
+        quizPassageIndex--;
+        renderQuiz();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function nextPassage() {
+      const list = getQuizList();
+      if (quizPassageIndex < list.length - 1) {
+        quizPassageIndex++;
+        renderQuiz();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    // Initialize
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      buildStList();
+      updateHeaderStats();
+      updateHomeDashboard();
+    });
+  </script>
+</body>
+</html>
